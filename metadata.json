@@ -1,0 +1,8 @@
+{
+  "name": "Estudio Español — Aventura 3D A1-A2",
+  "description": "Videojuego 3D cozy en orientación horizontal para aprender gramática española A1-A2 con 5 unidades, 6 mecánicas interactivas, voz automática y escenas diorama.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
