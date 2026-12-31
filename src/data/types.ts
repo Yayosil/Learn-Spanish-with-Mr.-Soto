@@ -163,6 +163,24 @@ export interface UnitData {
   exercises: Exercise[];
 }
 
+export interface UnitManifestItem {
+  id: number;
+  number: number;
+  code: string;
+  titleEs: string;
+  subtitleEs: string;
+  subtitleEn: string;
+  sceneId: SceneId;
+  accentColor: string;
+  exerciseCount: number;
+  file: string;
+}
+
+export interface CurriculumManifest {
+  version: number;
+  units: UnitManifestItem[];
+}
+
 export interface UnitProgress {
   completedIds: string[];
   bestScore: number;
@@ -178,5 +196,6 @@ export interface PlayerSaveData {
   currentUnitId: number;
   englishSubtitles: boolean;
   voiceMuted: boolean;
+  preferredVoiceURI?: string;
   units: Record<number, UnitProgress>;
 }

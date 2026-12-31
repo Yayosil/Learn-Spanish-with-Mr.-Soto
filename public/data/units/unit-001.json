@@ -1,0 +1,704 @@
+{
+  "id": 1,
+  "code": "U1",
+  "titleEs": "El hijo, la hija",
+  "subtitleEs": "Masculino y femenino: héroes, magos y familias locas",
+  "subtitleEn": "Masculine & feminine: heroes, wizards & wild families",
+  "primarySceneId": "galeria_personas",
+  "accentColor": "#c46a47",
+  "theorySlides": [
+    {
+      "id": "u1-t1",
+      "titleEs": "Reglas de héroes y profesiones: -o, -e y consonante",
+      "titleEn": "Hero & profession rules: -o, -e, and consonant",
+      "spokenEs": "¡Bienvenidos a la academia de héroes! Cuando una profesión termina en o, cambia a a en femenino: el cocinero espacial, la cocinera espacial. Si termina en consonante, añadimos a: el profesor mago, la profesora maga.",
+      "sceneId": "galeria_personas",
+      "bullets": [
+        {
+          "es": "Terminados en -o → cambian a -a: el cocinero de pizzas / la cocinera, el abuelo ninja / la abuela ninja.",
+          "en": "Ending in -o → change to -a: pizza chef, ninja grandparent.",
+          "examples": [
+            "el cocinero → la cocinera",
+            "el abuelo → la abuela"
+          ]
+        },
+        {
+          "es": "Terminados en consonante → añaden -a (y pierden tilde si llevan -ín/-ón): el profesor / la profesora, el bailarín / la bailarina.",
+          "en": "Ending in consonant → add -a (dropping accent on -ín/-ón).",
+          "examples": [
+            "el doctor → la doctora",
+            "el bailarín → la bailarina"
+          ]
+        },
+        {
+          "es": "Algunos en -e cambian a -a: el dependiente / la dependienta, el presidente / la presidenta.",
+          "en": "Some -e nouns change to -a.",
+          "examples": [
+            "el dependiente → la dependienta",
+            "el jefe → la jefa"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u1-t2",
+      "titleEs": "Invariables (-ante, -ista) y trajes especiales",
+      "titleEn": "Invariable (-ante, -ista) & special costumes",
+      "spokenEs": "¡Ojo al dato! Las profesiones en ista y ante no cambian su final: el astronauta o la cantante espacial. Solo cambia el artículo el o la. Y ¡atención!: la piloto espacial, la modelo robot y la joven superheroína también mantienen su forma.",
+      "sceneId": "galeria_personas",
+      "bullets": [
+        {
+          "es": "Terminados en -ista y muchos en -e/-ante son invariables: el/la estudiante de magia, el/la artista marciano, el/la cantante.",
+          "en": "Nouns ending in -ista and many in -e/-ante stay the same.",
+          "examples": [
+            "el / la estudiante",
+            "el / la cantante",
+            "el / la artista"
+          ]
+        },
+        {
+          "es": "Formas irregulares épicas: el rey dinosaurio / la reina dragón, el actor robot / la actriz marciana, el príncipe / la princesa.",
+          "en": "Epic irregular forms: king/queen, actor/actress, prince/princess.",
+          "examples": [
+            "el rey → la reina",
+            "el actor → la actriz",
+            "el príncipe → la princesa"
+          ]
+        }
+      ],
+      "attentionEs": "¡ATENCIÓN! Piloto, modelo y joven NO cambian en femenino: se dice la piloto espacial, la modelo robot y la joven maga.",
+      "attentionEn": "ATTENTION! Piloto, modelo, and joven stay invariable: la piloto, la modelo, la joven."
+    },
+    {
+      "id": "u1-t3",
+      "titleEs": "El árbol genealógico más divertido",
+      "titleEn": "The funniest family tree",
+      "spokenEs": "¡Mira el árbol genealógico de madera! Algunas palabras de familia son totalmente diferentes en masculino y femenino: el padre y la madre, el marido y la mujer, el hombre y la mujer.",
+      "sceneId": "galeria_personas",
+      "bullets": [
+        {
+          "es": "Pares regulares: el abuelo / la abuela, el tío / la tía, el hijo / la hija, el primo / la prima.",
+          "en": "Regular family pairs: grandpa/grandma, uncle/aunt, son/daughter.",
+          "examples": [
+            "el abuelo / la abuela",
+            "el tío / la tía",
+            "el hijo / la hija"
+          ]
+        },
+        {
+          "es": "Pares con palabras distintas: el padre / la madre, el hombre / la mujer, el marido / la mujer.",
+          "en": "Distinct-word pairs: father/mother, man/woman, husband/wife.",
+          "examples": [
+            "el padre / la madre",
+            "el hombre / la mujer"
+          ]
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "u1-e1",
+      "unitId": 1,
+      "block": "practice",
+      "mechanic": "scene_click_tag",
+      "sceneId": "galeria_personas",
+      "promptEs": "¡Llegó la tripulación loca al aula! Toca cada figura 3D y elige \"el\" o \"la\": el cocinero de pizzas gigantes, la actriz marciana y el rey dinosaurio.",
+      "promptEn": "The wacky crew arrived! Tap each 3D figure and pick \"el\" or \"la\": giant-pizza chef, Martian actress, and dinosaur king.",
+      "explanationEs": "Se dice \"el cocinero\" (terminado en -o), \"la actriz\" (femenino irregular de actor) y \"el rey\" (masculino).",
+      "explanationEn": "It is \"el cocinero\" (-o masculine), \"la actriz\" (irregular feminine of actor), and \"el rey\" (masculine).",
+      "tags": [
+        "el",
+        "la"
+      ],
+      "targets": [
+        {
+          "objectId": "retrato_cocinero",
+          "labelEs": "cocinero",
+          "labelEn": "pizza chef",
+          "correctTag": "el"
+        },
+        {
+          "objectId": "retrato_actriz",
+          "labelEs": "actriz",
+          "labelEn": "Martian actress",
+          "correctTag": "la"
+        },
+        {
+          "objectId": "retrato_rey",
+          "labelEs": "rey",
+          "labelEn": "dino king",
+          "correctTag": "el"
+        }
+      ]
+    },
+    {
+      "id": "u1-e2",
+      "unitId": 1,
+      "block": "practice",
+      "mechanic": "word_transform",
+      "sceneId": "galeria_personas",
+      "promptEs": "Nuestro cocinero prepara pizzas gigantes de queso cósmico. ¿Cómo se dice en femenino? Escribe solo el sustantivo.",
+      "promptEn": "Our chef makes giant cosmic-cheese pizzas. What is the feminine form? Type or build the noun only.",
+      "explanationEs": "Los sustantivos de profesión terminados en -o cambian a -a: cocinero → cocinera.",
+      "explanationEn": "Profession nouns ending in -o change to -a: cocinero → cocinera.",
+      "sourceLabelEs": "Masculino (pizzas gigantes)",
+      "sourceLabelEn": "Masculine (giant pizzas)",
+      "sourceWord": "el cocinero",
+      "targetDirectionEs": "Femenino (sin artículo)",
+      "targetDirectionEn": "Feminine (no article)",
+      "acceptedAnswers": [
+        "cocinera",
+        "la cocinera"
+      ],
+      "tileHints": [
+        "cocin",
+        "era",
+        "ero",
+        "or",
+        "a"
+      ]
+    },
+    {
+      "id": "u1-e3",
+      "unitId": 1,
+      "block": "practice",
+      "mechanic": "tray_sort",
+      "sceneId": "galeria_personas",
+      "promptEs": "Ordena a estos personajes del club de superhéroes: ¿cuáles cambian en femenino y cuáles son invariables (-ista / -ante)?",
+      "promptEn": "Sort these superhero club characters: which ones change in feminine and which stay invariable (-ista / -ante)?",
+      "explanationEs": "Taxista, periodista y cantante terminan en -ista o -ante y NO cambian (el/la). Profesor, escritor y doctor añaden -a.",
+      "explanationEn": "Taxista, periodista, and cantante end in -ista/-ante and stay invariable. Profesor, escritor, and doctor add -a.",
+      "trays": [
+        {
+          "id": "cambia",
+          "labelEs": "Cambia (-o / cons. → -a)",
+          "labelEn": "Changes (-o / cons. → -a)"
+        },
+        {
+          "id": "invariable",
+          "labelEs": "Invariable (el / la igual)",
+          "labelEn": "Invariable (same form)"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "textEs": "profesor (de magia)",
+          "hintEn": "magic teacher",
+          "correctTrayId": "cambia"
+        },
+        {
+          "id": "i2",
+          "textEs": "taxista (de cohetes)",
+          "hintEn": "rocket driver",
+          "correctTrayId": "invariable"
+        },
+        {
+          "id": "i3",
+          "textEs": "cantante (de dragones)",
+          "hintEn": "dragon singer",
+          "correctTrayId": "invariable"
+        },
+        {
+          "id": "i4",
+          "textEs": "doctor (de robots)",
+          "hintEn": "robot doctor",
+          "correctTrayId": "cambia"
+        },
+        {
+          "id": "i5",
+          "textEs": "periodista (espacial)",
+          "hintEn": "space journalist",
+          "correctTrayId": "invariable"
+        },
+        {
+          "id": "i6",
+          "textEs": "escritor (de cómics)",
+          "hintEn": "comic writer",
+          "correctTrayId": "cambia"
+        }
+      ]
+    },
+    {
+      "id": "u1-e4",
+      "unitId": 1,
+      "block": "practice",
+      "mechanic": "word_transform",
+      "sceneId": "galeria_personas",
+      "promptEs": "El pingüino bailarín ganó el concurso galáctico. Transforma \"bailarín\" al femenino (¡ojo con la tilde!).",
+      "promptEn": "The dancing penguin won the galactic contest. Transform \"bailarín\" to feminine (watch the accent!).",
+      "attentionEs": "¡ATENCIÓN! Al añadir -a a palabras terminadas en -ín, la tilde desaparece.",
+      "attentionEn": "ATTENTION! When adding -a to words ending in -ín, the accent mark disappears.",
+      "explanationEs": "Bailarín pierde la tilde al pasar a femenino llano terminado en vocal: bailarina.",
+      "explanationEn": "Bailarín drops its accent mark in feminine: bailarina.",
+      "sourceLabelEs": "Masculino (en -ín)",
+      "sourceLabelEn": "Masculine (in -ín)",
+      "sourceWord": "el bailarín",
+      "targetDirectionEs": "Femenino (sin artículo)",
+      "targetDirectionEn": "Feminine (no article)",
+      "acceptedAnswers": [
+        "bailarina",
+        "la bailarina"
+      ],
+      "tileHints": [
+        "bailar",
+        "ina",
+        "ína",
+        "ín",
+        "a"
+      ]
+    },
+    {
+      "id": "u1-e5",
+      "unitId": 1,
+      "block": "practice",
+      "mechanic": "spot_the_error",
+      "sceneId": "galeria_personas",
+      "promptEs": "¡Un robot bromista arruinó el cartel del colegio de magia! Toca la palabra con error de género y corrígela.",
+      "promptEn": "A prankster robot messed up the magic school sign! Tap the gender error and fix it.",
+      "explanationEs": "\"Estudiante\" termina en -e y es invariable para ambos géneros: se dice \"la estudiante de magia\", nunca \"estudianta\".",
+      "explanationEn": "\"Estudiante\" ends in -e and is invariable: \"la estudiante de magia\", never \"estudianta\".",
+      "tokens": [
+        "Luna",
+        "es",
+        "la",
+        "estudianta",
+        "de",
+        "magia",
+        "más",
+        "veloz."
+      ],
+      "errorIndex": 3,
+      "correctionOptions": [
+        "estudiante",
+        "estudianto",
+        "estudiantes"
+      ],
+      "correctReplacement": "estudiante"
+    },
+    {
+      "id": "u1-e6",
+      "unitId": 1,
+      "block": "practice",
+      "mechanic": "roleplay_dialogue",
+      "sceneId": "galeria_personas",
+      "promptEs": "Escucha la charla en la base de superhéroes y completa los huecos con las formas correctas.",
+      "promptEn": "Listen to the superhero base chat and complete the blanks with the right forms.",
+      "explanationEs": "Femenino de profesor (terminado en consonante) → profesora; femenino de rey → reina.",
+      "explanationEn": "Feminine of profesor (consonant) → profesora; feminine of rey → reina.",
+      "lines": [
+        {
+          "speaker": "profesor",
+          "speakerName": "Prof. Eduardo Soto",
+          "textEs": "¿Quién entrena a los dragones voladores? ¿Un profesor o una {0}?",
+          "textEn": "Who trains the flying dragons? A male teacher or a {0}?"
+        },
+        {
+          "speaker": "estudiante",
+          "speakerName": "Leo",
+          "textEs": "¡Es mi abuela superheroína! Y la jefa del castillo es la {1} dragón.",
+          "textEn": "It is my superhero grandma! And the castle boss is the dragon {1}."
+        }
+      ],
+      "blanks": [
+        {
+          "id": "b1",
+          "options": [
+            "profesora",
+            "profesor",
+            "profesore"
+          ],
+          "correctOption": "profesora"
+        },
+        {
+          "id": "b2",
+          "options": [
+            "reina",
+            "reya",
+            "rey"
+          ],
+          "correctOption": "reina"
+        }
+      ]
+    },
+    {
+      "id": "u1-e7",
+      "unitId": 1,
+      "block": "practice",
+      "mechanic": "word_transform",
+      "sceneId": "galeria_personas",
+      "promptEs": "En la tienda de varitas mágicas trabaja el dependiente más simpático. ¿Cómo se dice en femenino?",
+      "promptEn": "The friendliest clerk works at the magic wand shop. What is the feminine form?",
+      "explanationEs": "\"Dependiente\" es uno de los sustantivos en -e que cambia a -a en femenino: dependienta.",
+      "explanationEn": "\"Dependiente\" changes from -e to -a in feminine: dependienta.",
+      "sourceLabelEs": "Masculino (tienda de magia)",
+      "sourceLabelEn": "Masculine (magic shop)",
+      "sourceWord": "el dependiente",
+      "targetDirectionEs": "Femenino (sin artículo)",
+      "targetDirectionEn": "Feminine (no article)",
+      "acceptedAnswers": [
+        "dependienta",
+        "la dependienta"
+      ],
+      "tileHints": [
+        "dependi",
+        "enta",
+        "ente",
+        "a"
+      ]
+    },
+    {
+      "id": "u1-e8",
+      "unitId": 1,
+      "block": "practice",
+      "mechanic": "diorama_count",
+      "sceneId": "galeria_personas",
+      "promptEs": "¡Mira el árbol genealógico 3D de la familia superheroína y elige los parentescos correctos!",
+      "promptEn": "Look at the 3D superhero family tree and pick the right family members!",
+      "contextEs": "En el árbol de madera buscas a la madre de tu padre (¡que vuela en escoba!) y al hermano de tu madre (¡que inventa robots!).",
+      "contextEn": "On the wooden tree you look for your father’s mother (who flies!) and your mother’s brother (who builds robots!).",
+      "focusObjectIds": [
+        "arbol_familiar"
+      ],
+      "explanationEs": "La madre de tu padre es \"la abuela\" y el hermano de tu madre es \"el tío\".",
+      "explanationEn": "Your father’s mother is \"la abuela\" and your mother’s brother is \"el tío\".",
+      "slots": [
+        {
+          "labelEs": "Madre de tu padre",
+          "labelEn": "Father’s mother",
+          "options": [
+            "el abuelo",
+            "la abuela",
+            "la tía"
+          ],
+          "correctOption": "la abuela"
+        },
+        {
+          "labelEs": "Hermano de tu madre",
+          "labelEn": "Mother’s brother",
+          "options": [
+            "el tío",
+            "la tía",
+            "el hijo"
+          ],
+          "correctOption": "el tío"
+        }
+      ]
+    },
+    {
+      "id": "u1-e9",
+      "unitId": 1,
+      "block": "practice",
+      "mechanic": "tray_sort",
+      "sceneId": "galeria_personas",
+      "promptEs": "¡Alerta en el hospital de robots! Separa a los personajes en masculino y femenino.",
+      "promptEn": "Alert at the robot hospital! Sort the characters into masculine and feminine.",
+      "explanationEs": "Masculinos: el padre, el doctor de robots, el rey dinosaurio. Femeninos: la madre, la doctora de robots, la reina dragón.",
+      "explanationEn": "Masculine: el padre, el doctor, el rey. Feminine: la madre, la doctora, la reina.",
+      "trays": [
+        {
+          "id": "m",
+          "labelEs": "Masculino (el)",
+          "labelEn": "Masculine (el)"
+        },
+        {
+          "id": "f",
+          "labelEs": "Femenino (la)",
+          "labelEn": "Feminine (la)"
+        }
+      ],
+      "items": [
+        {
+          "id": "f1",
+          "textEs": "padre",
+          "hintEn": "father",
+          "correctTrayId": "m"
+        },
+        {
+          "id": "f2",
+          "textEs": "madre",
+          "hintEn": "mother",
+          "correctTrayId": "f"
+        },
+        {
+          "id": "f3",
+          "textEs": "doctora (de robots)",
+          "hintEn": "female robot doctor",
+          "correctTrayId": "f"
+        },
+        {
+          "id": "f4",
+          "textEs": "doctor (de robots)",
+          "hintEn": "male robot doctor",
+          "correctTrayId": "m"
+        },
+        {
+          "id": "f5",
+          "textEs": "reina (dragón)",
+          "hintEn": "dragon queen",
+          "correctTrayId": "f"
+        },
+        {
+          "id": "f6",
+          "textEs": "rey (dinosaurio)",
+          "hintEn": "dinosaur king",
+          "correctTrayId": "m"
+        }
+      ]
+    },
+    {
+      "id": "u1-e10",
+      "unitId": 1,
+      "block": "exceptions",
+      "mechanic": "scene_click_tag",
+      "sceneId": "galeria_personas",
+      "promptEs": "¡Misión espacial con trampa! Toca cada figura 3D y elige si puede ser \"el / la\" (invariable) o solo \"el\".",
+      "promptEn": "Tricky space mission! Tap each 3D figure and pick whether it takes \"el / la\" (invariable) or only \"el\".",
+      "attentionEs": "¡ATENCIÓN! \"Piloto\" (el/la piloto espacial) y \"estudiante\" (el/la estudiante) son invariables, pero \"actor\" cambia a \"actriz\".",
+      "attentionEn": "ATTENTION! \"Piloto\" and \"estudiante\" are invariable, while \"actor\" changes to \"actriz\".",
+      "explanationEs": "Se dice el/la piloto espacial y el/la estudiante de magia (invariables). En cambio, actor es solo masculino (femenino: actriz).",
+      "explanationEn": "Piloto and estudiante are invariable (el/la). Actor is masculine only (feminine: actriz).",
+      "tags": [
+        "el / la",
+        "solo el"
+      ],
+      "targets": [
+        {
+          "objectId": "retrato_piloto",
+          "labelEs": "piloto espacial",
+          "labelEn": "space pilot",
+          "correctTag": "el / la"
+        },
+        {
+          "objectId": "retrato_estudiante",
+          "labelEs": "estudiante",
+          "labelEn": "magic student",
+          "correctTag": "el / la"
+        },
+        {
+          "objectId": "retrato_actor",
+          "labelEs": "actor",
+          "labelEn": "actor",
+          "correctTag": "solo el"
+        }
+      ]
+    },
+    {
+      "id": "u1-e11",
+      "unitId": 1,
+      "block": "exceptions",
+      "mechanic": "spot_the_error",
+      "sceneId": "galeria_personas",
+      "promptEs": "¡Cuidado con esta trampa galáctica! Detecta y corrige el error en la frase sobre la capitana de la nave.",
+      "promptEn": "Watch out for this galactic trap! Spot and fix the error about the spaceship captain.",
+      "attentionEs": "¡ATENCIÓN! Nunca decimos \"la pilota\"; se dice siempre \"la piloto\".",
+      "attentionEn": "ATTENTION! Never say \"la pilota\"; always say \"la piloto\".",
+      "explanationEs": "\"Piloto\" es invariable en género: tanto para chico como para chica se dice el piloto espacial / la piloto espacial.",
+      "explanationEn": "\"Piloto\" is invariable: both male and female use piloto (el piloto / la piloto).",
+      "tokens": [
+        "Zara",
+        "es",
+        "la",
+        "pilota",
+        "más",
+        "valiente",
+        "de",
+        "Marte."
+      ],
+      "errorIndex": 3,
+      "correctionOptions": [
+        "piloto",
+        "pilotesa",
+        "pilotos"
+      ],
+      "correctReplacement": "piloto"
+    },
+    {
+      "id": "u1-e12",
+      "unitId": 1,
+      "block": "exceptions",
+      "mechanic": "word_transform",
+      "sceneId": "galeria_personas",
+      "promptEs": "¡Excepción de cuento de dragones! Transforma \"príncipe\" a su femenino irregular.",
+      "promptEn": "Dragon fairytale exception! Transform \"príncipe\" into its irregular feminine form.",
+      "attentionEs": "¡ATENCIÓN! Príncipe tiene femenino irregular terminado en -esa.",
+      "attentionEn": "ATTENTION! Príncipe has an irregular feminine ending in -esa.",
+      "explanationEs": "El femenino irregular de el príncipe es la princesa.",
+      "explanationEn": "The irregular feminine of el príncipe is la princesa.",
+      "sourceLabelEs": "Masculino irregular",
+      "sourceLabelEn": "Irregular masculine",
+      "sourceWord": "el príncipe",
+      "targetDirectionEs": "Femenino (sin artículo)",
+      "targetDirectionEn": "Feminine (no article)",
+      "acceptedAnswers": [
+        "princesa",
+        "la princesa"
+      ],
+      "tileHints": [
+        "princ",
+        "esa",
+        "ipa",
+        "e",
+        "a"
+      ]
+    },
+    {
+      "id": "u1-e13",
+      "unitId": 1,
+      "block": "final",
+      "isFinalTest": true,
+      "mechanic": "word_transform",
+      "sceneId": "galeria_personas",
+      "promptEs": "Prueba final 1 de 4: escribe el femenino de \"el actor\" (sin pistas del profe).",
+      "promptEn": "Final test 1 of 4: write the feminine of \"el actor\" (no hints).",
+      "explanationEs": "El femenino irregular de actor es actriz (la actriz marciana).",
+      "explanationEn": "The irregular feminine of actor is actriz.",
+      "sourceLabelEs": "Masculino",
+      "sourceLabelEn": "Masculine",
+      "sourceWord": "el actor",
+      "targetDirectionEs": "Femenino (sin artículo)",
+      "targetDirectionEn": "Feminine (no article)",
+      "acceptedAnswers": [
+        "actriz",
+        "la actriz"
+      ],
+      "tileHints": [
+        "act",
+        "riz",
+        "ora",
+        "a"
+      ]
+    },
+    {
+      "id": "u1-e14",
+      "unitId": 1,
+      "block": "final",
+      "isFinalTest": true,
+      "mechanic": "spot_the_error",
+      "sceneId": "galeria_personas",
+      "promptEs": "Prueba final 2 de 4: encuentra y corrige el error de género en esta frase sobre robots pacientes.",
+      "promptEn": "Final test 2 of 4: spot and fix the gender error in this sentence about robot patients.",
+      "explanationEs": "\"Paciente\" termina en -e y es invariable: se dice \"la paciente robot\", no \"pacienta\".",
+      "explanationEn": "\"Paciente\" ends in -e and is invariable: \"la paciente\", never \"pacienta\".",
+      "tokens": [
+        "La",
+        "pacienta",
+        "robot",
+        "tenía",
+        "un",
+        "tornillo",
+        "suelto."
+      ],
+      "errorIndex": 1,
+      "correctionOptions": [
+        "paciente",
+        "paciento",
+        "pacientes"
+      ],
+      "correctReplacement": "paciente"
+    },
+    {
+      "id": "u1-e15",
+      "unitId": 1,
+      "block": "final",
+      "isFinalTest": true,
+      "mechanic": "roleplay_dialogue",
+      "sceneId": "galeria_personas",
+      "promptEs": "Prueba final 3 de 4: completa el diálogo de los exploradores espaciales sin pistas.",
+      "promptEn": "Final test 3 of 4: complete the space explorers dialogue with no hints.",
+      "explanationEs": "\"Joven\" y \"modelo\" son invariables: la joven superheroína y la modelo galáctica.",
+      "explanationEn": "\"Joven\" and \"modelo\" are invariable: la joven and la modelo.",
+      "lines": [
+        {
+          "speaker": "profesor",
+          "speakerName": "Prof. Eduardo Soto",
+          "textEs": "¿Quién es esa {0} con capa dorada?",
+          "textEn": "Who is that {0} with the golden cape?"
+        },
+        {
+          "speaker": "estudiante",
+          "speakerName": "Nora",
+          "textEs": "Es Sofía, ¡la {1} espacial que diseña trajes de astronauta!",
+          "textEn": "That is Sofía, the space {1} who designs astronaut suits!"
+        }
+      ],
+      "blanks": [
+        {
+          "id": "b1",
+          "options": [
+            "joven",
+            "jovena",
+            "jovenes"
+          ],
+          "correctOption": "joven"
+        },
+        {
+          "id": "b2",
+          "options": [
+            "modelo",
+            "modela",
+            "modelesa"
+          ],
+          "correctOption": "modelo"
+        }
+      ]
+    },
+    {
+      "id": "u1-e16",
+      "unitId": 1,
+      "block": "final",
+      "isFinalTest": true,
+      "mechanic": "tray_sort",
+      "sceneId": "galeria_personas",
+      "promptEs": "Prueba final 4 de 4: clasifica rápidamente estos sustantivos de personajes en invariables o variables.",
+      "promptEn": "Final test 4 of 4: quickly classify these character nouns as invariable or variable.",
+      "explanationEs": "Invariables: piloto, artista, pianista. Variables: cocinero (-a), escritor (-a), rey (reina).",
+      "explanationEn": "Invariable: piloto, artista, pianista. Variable: cocinero, escritor, rey.",
+      "trays": [
+        {
+          "id": "inv",
+          "labelEs": "Invariable",
+          "labelEn": "Invariable"
+        },
+        {
+          "id": "var",
+          "labelEs": "Cambia de forma",
+          "labelEn": "Changes form"
+        }
+      ],
+      "items": [
+        {
+          "id": "z1",
+          "textEs": "piloto",
+          "correctTrayId": "inv"
+        },
+        {
+          "id": "z2",
+          "textEs": "cocinero",
+          "correctTrayId": "var"
+        },
+        {
+          "id": "z3",
+          "textEs": "artista",
+          "correctTrayId": "inv"
+        },
+        {
+          "id": "z4",
+          "textEs": "escritor",
+          "correctTrayId": "var"
+        },
+        {
+          "id": "z5",
+          "textEs": "pianista",
+          "correctTrayId": "inv"
+        },
+        {
+          "id": "z6",
+          "textEs": "rey",
+          "correctTrayId": "var"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,733 @@
+{
+  "id": 5,
+  "code": "U5",
+  "titleEs": "Es astronauta / Es un astronauta valiente",
+  "subtitleEs": "¿Con artículo o sin artículo (Ø)? Club de dragones y marcianos",
+  "subtitleEn": "Article vs. zero article (Ø): dragon & Martian club",
+  "primarySceneId": "cafeteria_charla",
+  "accentColor": "#6f5c8a",
+  "theorySlides": [
+    {
+      "id": "u5-t1",
+      "titleEs": "Después de SER: sin artículo (Ø) vs. con cualidad",
+      "titleEn": "After SER: zero article (Ø) vs. with an adjective",
+      "spokenEs": "¡Última misión en la cafetería galáctica! Después del verbo ser, NO ponemos un ni una si solo decimos la profesión, especie, origen o equipo: Zorg es marciano, Rex es cocinero, son piratas espaciales. ¡Pero si añadimos un adjetivo o identificamos quién es, SÍ ponemos artículo!: Zorg es un marciano muy simpático.",
+      "sceneId": "cafeteria_charla",
+      "bullets": [
+        {
+          "es": "SER + profesión / especie / origen / club (sin adjetivo) → Ø (sin artículo): \"Zorg es marciano.\" · \"Rex es cocinero.\" · \"Son piratas espaciales.\"",
+          "en": "SER + plain profession/species/origin/club → Ø (no article): \"Zorg is Martian.\" · \"Rex is a chef.\"",
+          "examples": [
+            "Zorg es marciano.",
+            "Rex es cocinero.",
+            "Son piratas."
+          ]
+        },
+        {
+          "es": "SER + adjetivo o valoración → CON artículo (un/una/unos/unas): \"Zorg es un marciano muy simpático.\" · \"Rex es un cocinero muy torpe.\"",
+          "en": "SER + adjective/quality → WITH article: \"Zorg is a very friendly Martian.\"",
+          "examples": [
+            "Zorg es un marciano muy simpático.",
+            "Rex es un cocinero muy torpe."
+          ]
+        },
+        {
+          "es": "Identificar a alguien desconocido (¿Quién es?) → CON artículo: \"¿Quién es Luna? Es una astronauta.\"",
+          "en": "Identifying someone (\"Who is...?\") → WITH article: \"Who is Luna? She is an astronaut.\"",
+          "examples": [
+            "¿Quién es Luna? Es una astronauta."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u5-t2",
+      "titleEs": "Sustancias, colecciones y cosas en general (Ø)",
+      "titleEn": "Substances, collections & general things (Ø)",
+      "spokenEs": "¡Truco del dragón comilón! Cuando hablamos de comida, bebidas o cosas en general sin contar cuántas, NO usamos artículo: el dragón no come brócoli, colecciono cromos espaciales, ¿tienes dinosaurios?, hoy llevo gafas láser.",
+      "sceneId": "cafeteria_charla",
+      "bullets": [
+        {
+          "es": "Sustancias / comidas en general → Ø: \"El dragón no come brócoli.\" · \"¿Quieres azúcar en tu chocolate?\" · \"Nunca bebo jugo galáctico.\"",
+          "en": "General food/substances → Ø: \"The dragon does not eat broccoli.\" · \"Do you want sugar?\"",
+          "examples": [
+            "El dragón no come brócoli.",
+            "¿Quieres azúcar?"
+          ]
+        },
+        {
+          "es": "Tener, llevar, coleccionar (en general) → Ø: \"¿Tienes dinosaurios?\" · \"Colecciono cromos espaciales.\" · \"Llevo capa mágica.\"",
+          "en": "General having/wearing/collecting → Ø: \"Do you have dinosaurs?\" · \"I collect space stickers.\"",
+          "examples": [
+            "¿Tienes dinosaurios?",
+            "Colecciono cromos espaciales."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u5-t3",
+      "titleEs": "¡ATENCIÓN! Cuándo SÍ vuelve el artículo (cantidad o adjetivo)",
+      "titleEn": "ATTENTION! When the article returns (quantity or adjective)",
+      "spokenEs": "¡Ojo al truco final! Si precisas la cantidad, como solo quiero una galleta, o añades una descripción especial, como hoy llevo una capa muy loca o me compré unos cromos brillantes, ¡entonces SÍ necesitas un, una, unos o unas!",
+      "sceneId": "cafeteria_charla",
+      "bullets": [
+        {
+          "es": "Con adjetivo o detalle especial → CON artículo: \"Hoy llevo una capa muy loca.\" · \"Me compré unos cromos brillantes.\"",
+          "en": "With an adjective or special detail → WITH article: \"Today I am wearing a very wacky cape.\"",
+          "examples": [
+            "Hoy llevo una capa muy loca.",
+            "Me compré unos cromos brillantes."
+          ]
+        },
+        {
+          "es": "Con cantidad exacta (\"uno / una\") → CON artículo: \"Solo quiero una galleta.\" · \"Tengo dos dinosaurios y un robot.\"",
+          "en": "With exact count (\"one\") → WITH article: \"I only want one cookie.\"",
+          "examples": [
+            "Solo quiero una galleta."
+          ]
+        }
+      ],
+      "attentionEs": "¡ATENCIÓN! \"Rex es cocinero\" (Ø), pero \"Rex es un cocinero muy torpe\" (un). \"Llevo gafas\" (Ø), pero \"Llevo unas gafas muy locas\" (unas).",
+      "attentionEn": "ATTENTION! \"Rex es cocinero\" (Ø), but \"Rex es un cocinero muy torpe\" (un). \"Llevo gafas\" (Ø), but \"Llevo unas gafas muy locas\" (unas)."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "u5-e1",
+      "unitId": 5,
+      "block": "practice",
+      "mechanic": "scene_click_tag",
+      "sceneId": "cafeteria_charla",
+      "promptEs": "¡Merienda en la cafetería galáctica! Toca el azúcar, el chocolate caliente y el álbum de cromos y elige si en frases generales llevan \"Ø (sin artículo)\" o \"un / una\".",
+      "promptEn": "Snack time at the galactic café! Tap sugar, hot chocolate, and sticker album and decide if general sentences take \"Ø (no article)\" or \"un / una\".",
+      "explanationEs": "En sentido general (\"¿Quieres azúcar?\", \"Tomo chocolate caliente\", \"Colecciono cromos\") NO llevan artículo (Ø).",
+      "explanationEn": "In general statements (\"Do you want sugar?\", \"I drink hot chocolate\", \"I collect stickers\") use Ø.",
+      "tags": [
+        "Ø (sin artículo)",
+        "un / una"
+      ],
+      "targets": [
+        {
+          "objectId": "azucarero",
+          "labelEs": "¿Quieres ___ azúcar?",
+          "labelEn": "Do you want ___ sugar?",
+          "correctTag": "Ø (sin artículo)"
+        },
+        {
+          "objectId": "tazas_cafe",
+          "labelEs": "Siempre tomo ___ chocolate",
+          "labelEn": "I always drink ___ hot chocolate",
+          "correctTag": "Ø (sin artículo)"
+        },
+        {
+          "objectId": "album_sellos",
+          "labelEs": "Colecciono ___ cromos",
+          "labelEn": "I collect ___ stickers",
+          "correctTag": "Ø (sin artículo)"
+        }
+      ]
+    },
+    {
+      "id": "u5-e2",
+      "unitId": 5,
+      "block": "practice",
+      "mechanic": "tray_sort",
+      "sceneId": "cafeteria_charla",
+      "promptEs": "¡Presentaciones en el club de dragones y aliens! Clasifica cada frase: ¿va SIN artículo (Ø) o CON \"un / una / unos\"?",
+      "promptEn": "Introductions at the dragon & alien club! Sort each sentence: ZERO article (Ø) or WITH \"un / una / unos\"?",
+      "explanationEs": "Sin adjetivo tras ser o en sentido general → Ø (\"Zorg es marciano\", \"Rex es cocinero\", \"El dragón no come brócoli\"). Con adjetivo o cantidad → artículo.",
+      "explanationEn": "Plain noun after ser or general substance → Ø. With adjective or quantity → article.",
+      "trays": [
+        {
+          "id": "cero",
+          "labelEs": "Ø (Sin artículo)",
+          "labelEn": "Ø (No article)"
+        },
+        {
+          "id": "art",
+          "labelEs": "Con un / una / unos",
+          "labelEn": "With un / una / unos"
+        }
+      ],
+      "items": [
+        {
+          "id": "c1",
+          "textEs": "Zorg es ___ marciano.",
+          "hintEn": "Zorg is Martian.",
+          "correctTrayId": "cero"
+        },
+        {
+          "id": "c2",
+          "textEs": "Zorg es ___ marciano muy simpático.",
+          "hintEn": "Zorg is a very friendly Martian.",
+          "correctTrayId": "art"
+        },
+        {
+          "id": "c3",
+          "textEs": "Rex es ___ cocinero.",
+          "hintEn": "Rex is a chef.",
+          "correctTrayId": "cero"
+        },
+        {
+          "id": "c4",
+          "textEs": "Rex es ___ cocinero muy torpe.",
+          "hintEn": "Rex is a very clumsy chef.",
+          "correctTrayId": "art"
+        },
+        {
+          "id": "c5",
+          "textEs": "El dragón no come ___ brócoli.",
+          "hintEn": "The dragon does not eat broccoli.",
+          "correctTrayId": "cero"
+        },
+        {
+          "id": "c6",
+          "textEs": "Solo quiero ___ galleta.",
+          "hintEn": "I only want one cookie.",
+          "correctTrayId": "art"
+        }
+      ]
+    },
+    {
+      "id": "u5-e3",
+      "unitId": 5,
+      "block": "practice",
+      "mechanic": "spot_the_error",
+      "sceneId": "cafeteria_charla",
+      "promptEs": "¡Un pingüino se equivocó al presentar a su amigo el T-Rex cocinero! Toca la palabra que sobra y cámbiala por \"Ø (quitar)\".",
+      "promptEn": "A penguin slipped while introducing his T-Rex chef friend! Tap the extra word and replace it with \"Ø (remove)\".",
+      "explanationEs": "Después de \"ser\", la profesión simple sin adjetivo NO lleva artículo: \"Rex es cocinero de pizzas.\"",
+      "explanationEn": "After \"ser\", a plain profession without an adjective takes NO article: \"Rex es cocinero.\"",
+      "tokens": [
+        "Mi",
+        "amigo",
+        "Rex",
+        "es",
+        "un",
+        "cocinero."
+      ],
+      "errorIndex": 4,
+      "correctionOptions": [
+        "Ø (quitar)",
+        "una",
+        "unos"
+      ],
+      "correctReplacement": "Ø (quitar)"
+    },
+    {
+      "id": "u5-e4",
+      "unitId": 5,
+      "block": "practice",
+      "mechanic": "roleplay_dialogue",
+      "sceneId": "cafeteria_charla",
+      "promptEs": "Escucha la charla sobre disfraces y colecciones en la mesa de la cafetería y elige Ø o el artículo correcto.",
+      "promptEn": "Listen to the costume & collection chat at the café table and choose Ø or the right article.",
+      "explanationEs": "Colección en general: \"Colecciono Ø cromos espaciales.\" Con adjetivo: \"Me compré unos cromos brillantes.\"",
+      "explanationEn": "General collection: \"Colecciono Ø cromos.\" With adjective: \"unos cromos brillantes.\"",
+      "lines": [
+        {
+          "speaker": "amigo",
+          "speakerName": "Pingüino Real",
+          "textEs": "¿Coleccionas {0} cromos espaciales de dinosaurios?",
+          "textEn": "Do you collect {0} space dinosaur stickers?"
+        },
+        {
+          "speaker": "estudiante",
+          "speakerName": "T-Rex Mini",
+          "textEs": "¡Sí! Ayer me compré {1} cromos brillantes que brillan en la oscuridad.",
+          "textEn": "Yes! Yesterday I bought {1} shiny stickers that glow in the dark."
+        }
+      ],
+      "blanks": [
+        {
+          "id": "b1",
+          "options": [
+            "Ø (nada)",
+            "unos",
+            "un"
+          ],
+          "correctOption": "Ø (nada)"
+        },
+        {
+          "id": "b2",
+          "options": [
+            "unos",
+            "Ø (nada)",
+            "un"
+          ],
+          "correctOption": "unos"
+        }
+      ]
+    },
+    {
+      "id": "u5-e5",
+      "unitId": 5,
+      "block": "practice",
+      "mechanic": "diorama_count",
+      "sceneId": "cafeteria_charla",
+      "promptEs": "¡Observa las gafas, la corbata y el jugo galáctico sobre la mesa 3D! Elige las frases correctas.",
+      "promptEn": "Look at the glasses, tie, and galactic juice on the 3D table! Pick the right sentences.",
+      "contextEs": "Comparamos hablar de prendas en general frente a describir una prenda con un adjetivo gracioso.",
+      "contextEn": "We compare wearing items in general versus describing one with a funny adjective.",
+      "focusObjectIds": [
+        "gafas_cafe",
+        "corbata"
+      ],
+      "explanationEs": "En general: \"El robot lleva Ø gafas.\" Con adjetivo (\"muy loca\"): \"Hoy llevo una capa muy loca.\"",
+      "explanationEn": "In general: \"El robot lleva Ø gafas.\" With adjective: \"Hoy llevo una capa muy loca.\"",
+      "slots": [
+        {
+          "labelEs": "Prenda en general (sin adjetivo)",
+          "labelEn": "General item (no adjective)",
+          "options": [
+            "El robot lleva gafas.",
+            "El robot lleva unas gafas."
+          ],
+          "correctOption": "El robot lleva gafas."
+        },
+        {
+          "labelEs": "Prenda con adjetivo (\"muy loca\")",
+          "labelEn": "Item with adjective (\"very wacky\")",
+          "options": [
+            "Hoy llevo capa muy loca.",
+            "Hoy llevo una capa muy loca."
+          ],
+          "correctOption": "Hoy llevo una capa muy loca."
+        }
+      ]
+    },
+    {
+      "id": "u5-e6",
+      "unitId": 5,
+      "block": "practice",
+      "mechanic": "word_transform",
+      "sceneId": "cafeteria_charla",
+      "promptEs": "¡El dragón quiere decir qué es Zorg SIN adjetivo! Quita el artículo innecesario y escribe la frase corta.",
+      "promptEn": "The dragon wants to say what Zorg is WITHOUT an adjective! Remove the unnecessary article and build the short sentence.",
+      "explanationEs": "Sin adjetivo tras \"ser\", quitamos \"un\": \"Zorg es marciano.\"",
+      "explanationEn": "Without an adjective after \"ser\", drop \"un\": \"Zorg es marciano.\"",
+      "sourceLabelEs": "Con adjetivo (lleva \"un\")",
+      "sourceLabelEn": "With adjective (uses \"un\")",
+      "sourceWord": "Zorg es un marciano simpático",
+      "targetDirectionEs": "Sin adjetivo (3 palabras)",
+      "targetDirectionEn": "Without adjective (3 words)",
+      "acceptedAnswers": [
+        "Zorg es marciano",
+        "zorg es marciano"
+      ],
+      "tileHints": [
+        "Zorg",
+        "es",
+        "marciano",
+        "un"
+      ]
+    },
+    {
+      "id": "u5-e7",
+      "unitId": 5,
+      "block": "practice",
+      "mechanic": "scene_click_tag",
+      "sceneId": "cafeteria_charla",
+      "promptEs": "Toca el jugo galáctico, el periódico de cómics y la tarjeta ID en la mesa y elige \"Ø (general)\" o \"un / una (con adjetivo o cantidad)\".",
+      "promptEn": "Tap galactic juice, comic paper, and ID card on the table and choose \"Ø (general)\" or \"un / una\".",
+      "explanationEs": "\"No bebo Ø jugo galáctico\" (sustancia general), \"Leo Ø cómics\" (general), pero \"¿Quién es? Es una astronauta\" (identificación).",
+      "explanationEn": "General drink/reading takes Ø; identifying someone (\"Who is she? An astronaut\") takes una.",
+      "tags": [
+        "Ø (sin artículo)",
+        "un / una"
+      ],
+      "targets": [
+        {
+          "objectId": "jugo_espacial",
+          "labelEs": "No bebo ___ jugo galáctico",
+          "labelEn": "I do not drink ___ galactic juice",
+          "correctTag": "Ø (sin artículo)"
+        },
+        {
+          "objectId": "periodico",
+          "labelEs": "Leo ___ cómics cada día",
+          "labelEn": "I read ___ comics every day",
+          "correctTag": "Ø (sin artículo)"
+        },
+        {
+          "objectId": "tarjetas_id",
+          "labelEs": "¿Quién es Luna? Es ___ astronauta",
+          "labelEn": "Who is Luna? She is ___ astronaut",
+          "correctTag": "un / una"
+        }
+      ]
+    },
+    {
+      "id": "u5-e8",
+      "unitId": 5,
+      "block": "practice",
+      "mechanic": "roleplay_dialogue",
+      "sceneId": "cafeteria_charla",
+      "promptEs": "¡Piratas espaciales en la cafetería! Completa el diálogo distinguiendo club/grupo (Ø) de cantidad exacta (una).",
+      "promptEn": "Space pirates at the café! Complete the dialogue contrasting group/club (Ø) vs. exact count (una).",
+      "explanationEs": "Pertenecer a un grupo tras ser: \"Son Ø piratas espaciales.\" Cantidad exacta: \"Solo quiero una galleta.\"",
+      "explanationEn": "Group after ser: \"Son Ø piratas espaciales.\" Exact count: \"Solo quiero una galleta.\"",
+      "lines": [
+        {
+          "speaker": "amigo",
+          "speakerName": "Capitán Pingüino",
+          "textEs": "¿A qué equipo pertenecen esos dinosaurios con parche? — ¡Son {0} piratas espaciales!",
+          "textEn": "What team do those eye-patch dinosaurs belong to? — They are {0} space pirates!"
+        },
+        {
+          "speaker": "estudiante",
+          "speakerName": "Mia",
+          "textEs": "¡Qué divertido! Oye, yo solo quiero {1} galleta de chocolate, por favor.",
+          "textEn": "How fun! Hey, I only want {1} chocolate cookie, please."
+        }
+      ],
+      "blanks": [
+        {
+          "id": "b1",
+          "options": [
+            "Ø (nada)",
+            "unos",
+            "un"
+          ],
+          "correctOption": "Ø (nada)"
+        },
+        {
+          "id": "b2",
+          "options": [
+            "una",
+            "Ø (nada)",
+            "unas"
+          ],
+          "correctOption": "una"
+        }
+      ]
+    },
+    {
+      "id": "u5-e9",
+      "unitId": 5,
+      "block": "practice",
+      "mechanic": "spot_the_error",
+      "sceneId": "cafeteria_charla",
+      "promptEs": "¡Un robot travieso metió un artículo donde no iba! Encuentra y corrige el error.",
+      "promptEn": "A cheeky robot slipped in an extra article! Spot and fix the error.",
+      "explanationEs": "Con \"tener\" preguntando por algo en general (\"¿Tienes dinosaurios?\" / \"¿Tienes mascotas?\") NO se usa artículo.",
+      "explanationEn": "With \"tener\" asking about things in general (\"Do you have dinosaurs?\") NO article is used.",
+      "tokens": [
+        "¿Tienes",
+        "unos",
+        "dinosaurios",
+        "de",
+        "juguete",
+        "en",
+        "casa?"
+      ],
+      "errorIndex": 1,
+      "correctionOptions": [
+        "Ø (quitar)",
+        "un",
+        "las"
+      ],
+      "correctReplacement": "Ø (quitar)"
+    },
+    {
+      "id": "u5-e10",
+      "unitId": 5,
+      "block": "exceptions",
+      "mechanic": "roleplay_dialogue",
+      "sceneId": "cafeteria_charla",
+      "promptEs": "¡Matiz súper importante! Compara responder \"¿Qué hace?\" (profesión: Ø) con \"¿Quién es?\" (identificación: una).",
+      "promptEn": "Super important nuance! Compare answering \"What does she do?\" (Ø) vs. \"Who is she?\" (una).",
+      "attentionEs": "¡ATENCIÓN! \"Luna es astronauta\" (sin artículo), pero para identificar a alguien desconocido (\"¿Quién es Luna?\") decimos \"Es una astronauta\".",
+      "attentionEn": "ATTENTION! \"Luna es astronauta\" (Ø), but identifying someone (\"Who is Luna?\") uses \"Es una astronauta\".",
+      "explanationEs": "Identificación (\"¿Quién es?\"): \"Es una astronauta.\" Profesión directa: \"Luna es astronauta.\"",
+      "explanationEn": "Identification: \"Es una astronauta.\" Plain profession: \"Luna es astronauta.\"",
+      "lines": [
+        {
+          "speaker": "profesor",
+          "speakerName": "Prof. Eduardo Soto",
+          "textEs": "¿Quién es esa chica con casco plateado? — Es {0} astronauta de la estación lunar.",
+          "textEn": "Who is that girl in the silver helmet? — She is {0} astronaut from the moon base."
+        },
+        {
+          "speaker": "estudiante",
+          "speakerName": "Leo",
+          "textEs": "¡Ah, es mi prima Luna! Luna es {1} desde el año pasado.",
+          "textEn": "Oh, that is my cousin Luna! Luna has been {1} since last year."
+        }
+      ],
+      "blanks": [
+        {
+          "id": "b1",
+          "options": [
+            "una",
+            "Ø (nada)",
+            "un"
+          ],
+          "correctOption": "una"
+        },
+        {
+          "id": "b2",
+          "options": [
+            "astronauta",
+            "una astronauta",
+            "un astronauta"
+          ],
+          "correctOption": "astronauta"
+        }
+      ]
+    },
+    {
+      "id": "u5-e11",
+      "unitId": 5,
+      "block": "exceptions",
+      "mechanic": "spot_the_error",
+      "sceneId": "cafeteria_charla",
+      "promptEs": "¡Cuidado con la trampa del adjetivo! Cuando describimos a Rex con \"muy torpe\", falta una palabra.",
+      "promptEn": "Watch out for the adjective trap! When we describe Rex as \"muy torpe\", a word is missing.",
+      "attentionEs": "¡ATENCIÓN! Si añades un adjetivo a una profesión tras \"ser\", el artículo \"un/una\" es obligatorio.",
+      "attentionEn": "ATTENTION! Adding an adjective to a profession after \"ser\" makes \"un/una\" mandatory.",
+      "explanationEs": "Con adjetivo (\"muy torpe\") es obligatorio poner \"un\": \"Rex es un cocinero muy torpe.\"",
+      "explanationEn": "With an adjective (\"muy torpe\"), \"un\" is required: \"Rex es un cocinero muy torpe.\"",
+      "tokens": [
+        "Rex",
+        "es",
+        "Ø",
+        "cocinero",
+        "muy",
+        "torpe",
+        "con",
+        "las",
+        "pizzas."
+      ],
+      "errorIndex": 2,
+      "correctionOptions": [
+        "un",
+        "una",
+        "unos"
+      ],
+      "correctReplacement": "un"
+    },
+    {
+      "id": "u5-e12",
+      "unitId": 5,
+      "block": "exceptions",
+      "mechanic": "tray_sort",
+      "sceneId": "cafeteria_charla",
+      "promptEs": "¡Duelo final de matices! Clasifica si cada frase lleva \"Ø (sin artículo)\" o \"un / una / unos\".",
+      "promptEn": "Final nuance duel! Sort whether each sentence takes \"Ø (no article)\" or \"un / una / unos\".",
+      "attentionEs": "¡ATENCIÓN! Sin adjetivo/cantidad → Ø. Con adjetivo, valoración o número exacto → un/una/unos.",
+      "attentionEn": "ATTENTION! Plain/general → Ø. With adjective, praise, or exact number → un/una/unos.",
+      "explanationEs": "Ø: \"Soy mago\", \"El dragón no come brócoli\", \"Llevo corbata\". Artículo: \"Soy un mago genial\", \"Solo quiero una galleta\", \"Llevo una capa muy loca\".",
+      "explanationEn": "Ø: Soy mago, no come brócoli, llevo corbata. Article: un mago genial, una galleta, una capa muy loca.",
+      "trays": [
+        {
+          "id": "cero",
+          "labelEs": "Ø (Sin artículo)",
+          "labelEn": "Ø (No article)"
+        },
+        {
+          "id": "art",
+          "labelEs": "Con artículo",
+          "labelEn": "With article"
+        }
+      ],
+      "items": [
+        {
+          "id": "m1",
+          "textEs": "Soy ___ mago.",
+          "hintEn": "I am a wizard.",
+          "correctTrayId": "cero"
+        },
+        {
+          "id": "m2",
+          "textEs": "Soy ___ mago genial.",
+          "hintEn": "I am a great wizard.",
+          "correctTrayId": "art"
+        },
+        {
+          "id": "m3",
+          "textEs": "El dragón no come ___ brócoli.",
+          "hintEn": "The dragon eats no broccoli.",
+          "correctTrayId": "cero"
+        },
+        {
+          "id": "m4",
+          "textEs": "Solo quiero ___ galleta.",
+          "hintEn": "I only want one cookie.",
+          "correctTrayId": "art"
+        },
+        {
+          "id": "m5",
+          "textEs": "Hoy llevo ___ capa muy loca.",
+          "hintEn": "Today I wear a wacky cape.",
+          "correctTrayId": "art"
+        },
+        {
+          "id": "m6",
+          "textEs": "El pingüino lleva ___ corbata.",
+          "hintEn": "The penguin wears a tie.",
+          "correctTrayId": "cero"
+        }
+      ]
+    },
+    {
+      "id": "u5-e13",
+      "unitId": 5,
+      "block": "final",
+      "isFinalTest": true,
+      "mechanic": "word_transform",
+      "sceneId": "cafeteria_charla",
+      "promptEs": "Prueba final 1 de 4: añade el adjetivo \"simpático\" a \"Zorg es marciano\" usando el artículo correcto (5 palabras).",
+      "promptEn": "Final test 1 of 4: add \"simpático\" to \"Zorg es marciano\" using the right article (5 words).",
+      "explanationEs": "Al añadir el adjetivo \"simpático\", aparece el artículo: \"Zorg es un marciano simpático.\"",
+      "explanationEn": "Adding the adjective \"simpático\" requires \"un\": \"Zorg es un marciano simpático.\"",
+      "sourceLabelEs": "Sin adjetivo (Ø)",
+      "sourceLabelEn": "Without adjective (Ø)",
+      "sourceWord": "Zorg es marciano",
+      "targetDirectionEs": "Con adjetivo \"simpático\"",
+      "targetDirectionEn": "With adjective \"simpático\"",
+      "acceptedAnswers": [
+        "Zorg es un marciano simpático",
+        "zorg es un marciano simpático"
+      ],
+      "tileHints": [
+        "Zorg",
+        "es",
+        "un",
+        "marciano",
+        "simpático"
+      ]
+    },
+    {
+      "id": "u5-e14",
+      "unitId": 5,
+      "block": "final",
+      "isFinalTest": true,
+      "mechanic": "spot_the_error",
+      "sceneId": "cafeteria_charla",
+      "promptEs": "Prueba final 2 de 4: encuentra y corrige el error en esta frase sobre el desayuno del dragón.",
+      "promptEn": "Final test 2 of 4: spot and fix the error in this sentence about the dragon’s breakfast.",
+      "explanationEs": "Al hablar de comida/sustancia en general (\"no come brócoli\") no se pone artículo: Ø.",
+      "explanationEn": "General food/substance (\"does not eat broccoli\") takes no article: Ø.",
+      "tokens": [
+        "Nuestro",
+        "dragón",
+        "nunca",
+        "come",
+        "un",
+        "brócoli",
+        "verde."
+      ],
+      "errorIndex": 4,
+      "correctionOptions": [
+        "Ø (quitar)",
+        "una",
+        "unos"
+      ],
+      "correctReplacement": "Ø (quitar)"
+    },
+    {
+      "id": "u5-e15",
+      "unitId": 5,
+      "block": "final",
+      "isFinalTest": true,
+      "mechanic": "roleplay_dialogue",
+      "sceneId": "cafeteria_charla",
+      "promptEs": "Prueba final 3 de 4: completa el diálogo de graduación en la cafetería galáctica sin pistas.",
+      "promptEn": "Final test 3 of 4: complete the graduation dialogue at the galactic café with no hints.",
+      "explanationEs": "\"¿Tienes Ø mascotas?\" (pregunta general sin artículo) y \"Sí, tengo un robot muy divertido\" (con adjetivo/cantidad).",
+      "explanationEn": "\"¿Tienes Ø mascotas?\" (general) and \"Sí, tengo un robot muy divertido\" (with adjective).",
+      "lines": [
+        {
+          "speaker": "profesor",
+          "speakerName": "Prof. Eduardo Soto",
+          "textEs": "Oye, campeón, ¿tienes {0} dinosaurios o robots en casa?",
+          "textEn": "Hey champ, do you have {0} dinosaurs or robots at home?"
+        },
+        {
+          "speaker": "estudiante",
+          "speakerName": "Hugo",
+          "textEs": "¡Sí! Tengo {1} robot muy divertido que baila salsa.",
+          "textEn": "Yes! I have {1} very funny robot that dances salsa."
+        }
+      ],
+      "blanks": [
+        {
+          "id": "b1",
+          "options": [
+            "Ø (nada)",
+            "unos",
+            "un"
+          ],
+          "correctOption": "Ø (nada)"
+        },
+        {
+          "id": "b2",
+          "options": [
+            "un",
+            "Ø (nada)",
+            "una"
+          ],
+          "correctOption": "un"
+        }
+      ]
+    },
+    {
+      "id": "u5-e16",
+      "unitId": 5,
+      "block": "final",
+      "isFinalTest": true,
+      "mechanic": "tray_sort",
+      "sceneId": "cafeteria_charla",
+      "promptEs": "Prueba final 4 de 4: ¡reto maestro de toda la unidad! Clasifica estas 6 frases en Ø o Con artículo.",
+      "promptEn": "Final test 4 of 4: unit master challenge! Sort these 6 sentences into Ø or With article.",
+      "explanationEs": "Ø: \"Son piratas espaciales\", \"Colecciono cromos\", \"No tomo azúcar\". Con artículo: \"Es una superheroína valiente\", \"Quiero una galleta\", \"Es un robot genial\".",
+      "explanationEn": "Ø: Son piratas espaciales, Colecciono cromos, No tomo azúcar. Article: una superheroína valiente, una galleta, un robot genial.",
+      "trays": [
+        {
+          "id": "cero",
+          "labelEs": "Ø (Sin artículo)",
+          "labelEn": "Ø (No article)"
+        },
+        {
+          "id": "art",
+          "labelEs": "un / una / unos",
+          "labelEn": "un / una / unos"
+        }
+      ],
+      "items": [
+        {
+          "id": "fn1",
+          "textEs": "Son ___ piratas espaciales.",
+          "correctTrayId": "cero"
+        },
+        {
+          "id": "fn2",
+          "textEs": "Es ___ superheroína valiente.",
+          "correctTrayId": "art"
+        },
+        {
+          "id": "fn3",
+          "textEs": "Colecciono ___ cromos espaciales.",
+          "correctTrayId": "cero"
+        },
+        {
+          "id": "fn4",
+          "textEs": "Solo quiero ___ galleta.",
+          "correctTrayId": "art"
+        },
+        {
+          "id": "fn5",
+          "textEs": "No tomo ___ azúcar.",
+          "correctTrayId": "cero"
+        },
+        {
+          "id": "fn6",
+          "textEs": "Beep es ___ robot genial.",
+          "correctTrayId": "art"
+        }
+      ]
+    }
+  ]
+}

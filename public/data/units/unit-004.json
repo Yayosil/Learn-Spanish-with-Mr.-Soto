@@ -1,0 +1,744 @@
+{
+  "id": 4,
+  "code": "U4",
+  "titleEs": "Un, una, unos, unas",
+  "subtitleEs": "Artículos indefinidos: tiendas espaciales y águilas robot",
+  "subtitleEn": "Indefinite articles: space shops & robotic eagles",
+  "primarySceneId": "taquilla_tienda",
+  "accentColor": "#9c6244",
+  "theorySlides": [
+    {
+      "id": "u4-t1",
+      "titleEs": "Un, una, unos, unas en la tienda galáctica",
+      "titleEn": "Un, una, unos, unas at the galactic shop",
+      "spokenEs": "¡Bienvenidos a la tienda de inventos galácticos! Usamos un para masculino singular, una para femenino singular, unos para masculino plural y unas para femenino plural. También sirve para clasificar: el tiranosaurio es un dinosaurio.",
+      "sceneId": "taquilla_tienda",
+      "bullets": [
+        {
+          "es": "Singular: un (masculino: un paraguas volador, un dinosaurio) · una (femenino: una caja mágica, una entrada).",
+          "en": "Singular: un (masc.) · una (fem.).",
+          "examples": [
+            "un paraguas",
+            "una caja mágica"
+          ]
+        },
+        {
+          "es": "Plural: unos (masculino o mixto: unos libros de hechizos) · unas (femenino: unas flores espaciales, unas gafas de rayos X).",
+          "en": "Plural: unos (masc./mixed) · unas (fem.).",
+          "examples": [
+            "unos libros",
+            "unas gafas de rayos X"
+          ]
+        },
+        {
+          "es": "Clasificación: \"El tiranosaurio es un dinosaurio.\" · \"El platillo volador es una nave espacial.\"",
+          "en": "Classification: \"The T-Rex is a dinosaur.\" · \"The flying saucer is a spaceship.\"",
+          "examples": [
+            "El T-Rex es un dinosaurio."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u4-t2",
+      "titleEs": "Aproximación con números: unos / unas (~)",
+      "titleEn": "Approximate numbers: unos / unas (~)",
+      "spokenEs": "¡Truco de explorador espacial! Cuando no sabes el número exacto, coloca unos o unas delante del número: en la nave hay unos veinte marcianos, o cuesta unas diez monedas de oro.",
+      "sceneId": "taquilla_tienda",
+      "bullets": [
+        {
+          "es": "Unos + número + sustantivo masculino: \"En la nave hay unos veinte marcianos.\"",
+          "en": "Unos + number + masculine noun: \"about twenty Martians\".",
+          "examples": [
+            "unos veinte marcianos",
+            "unos diez minutos"
+          ]
+        },
+        {
+          "es": "Unas + número + sustantivo femenino: \"El billete espacial cuesta unas diez monedas.\"",
+          "en": "Unas + number + feminine noun: \"about ten coins\".",
+          "examples": [
+            "unas veinte personas",
+            "unas doce estrellas"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u4-t3",
+      "titleEs": "¡Regla secreta del águila robótica! (Eufonía)",
+      "titleEn": "Secret rule of the robotic eagle! (Euphony)",
+      "spokenEs": "¡Súper secreto de sonido! Las palabras femeninas que empiezan por a o ha tónica usan un en singular para sonar mejor: un águila robótica, un aula mágica, un hacha de juguete, un ama de casa. Pero siguen siendo femeninas: en plural decimos unas águilas, y si hay un adjetivo delante decimos una pequeña hacha.",
+      "sceneId": "taquilla_tienda",
+      "bullets": [
+        {
+          "es": "Femenino singular con a-/ha- tónica → usa \"un\": un águila robótica, un aula mágica, un hacha de juguete, un ama de casa.",
+          "en": "Feminine singular starting with stressed a-/ha- → uses \"un\".",
+          "examples": [
+            "un águila",
+            "un aula",
+            "un hacha",
+            "un ama de casa"
+          ]
+        },
+        {
+          "es": "¡Siguen siendo femeninas! En plural: unas águilas, unas aulas. Con adjetivo delante: una buena aula, una pequeña hacha.",
+          "en": "Still feminine! Plural: unas águilas. With adjective before: una buena aula, una pequeña hacha.",
+          "examples": [
+            "unas águilas robóticas",
+            "una buena aula",
+            "una pequeña hacha"
+          ]
+        }
+      ],
+      "attentionEs": "¡ATENCIÓN! Se dice \"un águila\", \"un aula\", \"un hacha\" y \"un ama de casa\", pero en plural \"unas águilas\" y con adjetivo delante \"una buena aula\".",
+      "attentionEn": "ATTENTION! Say \"un águila/aula/hacha/ama de casa\", but plural \"unas águilas\" and with preceding adjective \"una buena aula\"."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "u4-e1",
+      "unitId": 4,
+      "block": "practice",
+      "mechanic": "scene_click_tag",
+      "sceneId": "taquilla_tienda",
+      "promptEs": "¡El alienígena vino de compras a la taquilla! Toca el paraguas volador, las flores, los libros y las cajas y elige \"un\", \"unos\" o \"unas\".",
+      "promptEn": "The alien came shopping at the counter! Tap umbrella, flowers, books, and boxes and pick \"un\", \"unos\", or \"unas\".",
+      "explanationEs": "Un paraguas (masc. sing., invariable), unas flores (fem. pl.), unos libros (masc. pl.) y unas cajas (fem. pl.).",
+      "explanationEn": "Un paraguas (masc. sg.), unas flores (fem. pl.), unos libros (masc. pl.), unas cajas (fem. pl.).",
+      "tags": [
+        "un",
+        "unos",
+        "unas"
+      ],
+      "targets": [
+        {
+          "objectId": "paraguas",
+          "labelEs": "paraguas",
+          "labelEn": "flying umbrella",
+          "correctTag": "un"
+        },
+        {
+          "objectId": "flores",
+          "labelEs": "flores",
+          "labelEn": "space flowers",
+          "correctTag": "unas"
+        },
+        {
+          "objectId": "libros_tienda",
+          "labelEs": "libros",
+          "labelEn": "spell books",
+          "correctTag": "unos"
+        },
+        {
+          "objectId": "cajas",
+          "labelEs": "cajas",
+          "labelEn": "mystery boxes",
+          "correctTag": "unas"
+        }
+      ]
+    },
+    {
+      "id": "u4-e2",
+      "unitId": 4,
+      "block": "practice",
+      "mechanic": "tray_sort",
+      "sceneId": "taquilla_tienda",
+      "promptEs": "¡Empaca la maleta para ir a Júpiter! Clasifica cada tesoro según lleve \"un\", \"una\", \"unos\" o \"unas\".",
+      "promptEn": "Pack the suitcase for Jupiter! Sort each treasure into \"un\", \"una\", \"unos\", or \"unas\".",
+      "explanationEs": "Un dinosaurio, una nave, unos zapatos cohete, unas gafas de rayos X, un robot, una capa mágica.",
+      "explanationEn": "Un dinosaurio, una nave, unos zapatos, unas gafas, un robot, una capa.",
+      "trays": [
+        {
+          "id": "un",
+          "labelEs": "un",
+          "labelEn": "un"
+        },
+        {
+          "id": "una",
+          "labelEs": "una",
+          "labelEn": "una"
+        },
+        {
+          "id": "unos",
+          "labelEs": "unos",
+          "labelEn": "unos"
+        },
+        {
+          "id": "unas",
+          "labelEs": "unas",
+          "labelEn": "unas"
+        }
+      ],
+      "items": [
+        {
+          "id": "u1",
+          "textEs": "dinosaurio (mini)",
+          "hintEn": "mini dinosaur",
+          "correctTrayId": "un"
+        },
+        {
+          "id": "u2",
+          "textEs": "capa (mágica)",
+          "hintEn": "magic cape",
+          "correctTrayId": "una"
+        },
+        {
+          "id": "u3",
+          "textEs": "zapatos (cohete)",
+          "hintEn": "rocket shoes",
+          "correctTrayId": "unos"
+        },
+        {
+          "id": "u4",
+          "textEs": "gafas (de rayos X)",
+          "hintEn": "X-ray glasses",
+          "correctTrayId": "unas"
+        },
+        {
+          "id": "u5",
+          "textEs": "robot (torpe)",
+          "hintEn": "clumsy robot",
+          "correctTrayId": "un"
+        },
+        {
+          "id": "u6",
+          "textEs": "nave (espacial)",
+          "hintEn": "spaceship",
+          "correctTrayId": "una"
+        }
+      ]
+    },
+    {
+      "id": "u4-e3",
+      "unitId": 4,
+      "block": "practice",
+      "mechanic": "diorama_count",
+      "sceneId": "taquilla_tienda",
+      "promptEs": "¡Mira el cartel verde de la pared (~20) y las entradas del mostrador! Completa las aproximaciones.",
+      "promptEn": "Look at the green wall sign (~20) and the counter tickets! Complete the approximate quantities.",
+      "contextEs": "En la nave caben aproximadamente 20 marcianos y en la taquilla quedan aproximadamente 10 entradas.",
+      "contextEn": "The spaceship fits about 20 Martians and there are about 10 tickets left at the counter.",
+      "focusObjectIds": [
+        "cartel_aforo",
+        "entradas"
+      ],
+      "explanationEs": "Aproximación: \"unos veinte marcianos\" (masculino) y \"unas diez entradas\" (femenino).",
+      "explanationEn": "Approximation: \"unos veinte marcianos\" (masc.) and \"unas diez entradas\" (fem.).",
+      "slots": [
+        {
+          "labelEs": "En la nave hay ~20 marcianos",
+          "labelEn": "About 20 Martians in the ship",
+          "options": [
+            "unos veinte marcianos",
+            "unas veinte marcianos",
+            "un veinte marcianos"
+          ],
+          "correctOption": "unos veinte marcianos"
+        },
+        {
+          "labelEs": "Quedan ~10 entradas",
+          "labelEn": "About 10 tickets left",
+          "options": [
+            "unos diez entradas",
+            "unas diez entradas",
+            "una diez entradas"
+          ],
+          "correctOption": "unas diez entradas"
+        }
+      ]
+    },
+    {
+      "id": "u4-e4",
+      "unitId": 4,
+      "block": "practice",
+      "mechanic": "roleplay_dialogue",
+      "sceneId": "taquilla_tienda",
+      "promptEs": "¡El alienígena Zorg intenta comprar equipo de superhéroe! Completa el diálogo en la taquilla.",
+      "promptEn": "Zorg the alien is buying superhero gear! Complete the shop counter dialogue.",
+      "explanationEs": "Gafas es femenino plural (\"unas gafas de rayos X\") y reloj es masculino singular (\"un reloj láser\").",
+      "explanationEn": "Gafas is feminine plural (\"unas gafas\") and reloj is masculine singular (\"un reloj\").",
+      "lines": [
+        {
+          "speaker": "estudiante",
+          "speakerName": "Zorg el Alien",
+          "textEs": "¡Hola, terrícola! Quiero {0} gafas de rayos X para ver tesoros.",
+          "textEn": "Hello, Earthling! I want {0} X-ray glasses to spot treasures."
+        },
+        {
+          "speaker": "vendedor",
+          "speakerName": "Dependiente",
+          "textEs": "¡Genial! ¿También quieres {1} reloj láser que lanza confeti?",
+          "textEn": "Awesome! Do you also want {1} laser watch that shoots confetti?"
+        }
+      ],
+      "blanks": [
+        {
+          "id": "b1",
+          "options": [
+            "unas",
+            "unos",
+            "una"
+          ],
+          "correctOption": "unas"
+        },
+        {
+          "id": "b2",
+          "options": [
+            "un",
+            "una",
+            "unos"
+          ],
+          "correctOption": "un"
+        }
+      ]
+    },
+    {
+      "id": "u4-e5",
+      "unitId": 4,
+      "block": "practice",
+      "mechanic": "word_transform",
+      "sceneId": "taquilla_tienda",
+      "promptEs": "¡Un cofre apareció con copias mágicas! Cambia \"una moneda\" al plural con su artículo indefinido.",
+      "promptEn": "A treasure chest duplicated its loot! Change \"una moneda\" to plural with its indefinite article.",
+      "explanationEs": "Una moneda → unas monedas.",
+      "explanationEn": "Una moneda → unas monedas.",
+      "sourceLabelEs": "Singular",
+      "sourceLabelEn": "Singular",
+      "sourceWord": "una moneda",
+      "targetDirectionEs": "Plural con artículo indefinido",
+      "targetDirectionEn": "Plural with indefinite article",
+      "acceptedAnswers": [
+        "unas monedas"
+      ],
+      "tileHints": [
+        "unas",
+        "unos",
+        "monedas",
+        "moneda"
+      ]
+    },
+    {
+      "id": "u4-e6",
+      "unitId": 4,
+      "block": "practice",
+      "mechanic": "spot_the_error",
+      "sceneId": "taquilla_tienda",
+      "promptEs": "¡El catálogo de dinosaurios tiene una errata! Toca el artículo incorrecto y arréglalo.",
+      "promptEn": "The dinosaur catalog has a typo! Tap the wrong article and fix it.",
+      "explanationEs": "Clasificamos un animal masculino: \"El tiranosaurio es un dinosaurio gigantesco.\"",
+      "explanationEn": "Classifying a masculine noun: \"El tiranosaurio es un dinosaurio.\"",
+      "tokens": [
+        "El",
+        "tiranosaurio",
+        "es",
+        "una",
+        "dinosaurio",
+        "muy",
+        "simpático."
+      ],
+      "errorIndex": 3,
+      "correctionOptions": [
+        "un",
+        "unos",
+        "unas"
+      ],
+      "correctReplacement": "un"
+    },
+    {
+      "id": "u4-e7",
+      "unitId": 4,
+      "block": "practice",
+      "mechanic": "scene_click_tag",
+      "sceneId": "taquilla_tienda",
+      "promptEs": "Toca el reloj de la pared y las entradas del mostrador en la tienda 3D y elige \"un\" o \"unas\".",
+      "promptEn": "Tap the wall clock and counter tickets in the 3D shop and pick \"un\" or \"unas\".",
+      "explanationEs": "Se dice \"un reloj\" (masculino singular) y \"unas entradas\" (femenino plural).",
+      "explanationEn": "It is \"un reloj\" (masc. sg.) and \"unas entradas\" (fem. pl.).",
+      "tags": [
+        "un",
+        "unas"
+      ],
+      "targets": [
+        {
+          "objectId": "reloj_tienda",
+          "labelEs": "reloj",
+          "labelEn": "clock",
+          "correctTag": "un"
+        },
+        {
+          "objectId": "entradas",
+          "labelEs": "entradas",
+          "labelEn": "tickets",
+          "correctTag": "unas"
+        }
+      ]
+    },
+    {
+      "id": "u4-e8",
+      "unitId": 4,
+      "block": "practice",
+      "mechanic": "word_transform",
+      "sceneId": "taquilla_tienda",
+      "promptEs": "¡Un dragón compró una montaña de cómics! Cambia \"un libro\" al plural con su artículo indefinido.",
+      "promptEn": "A dragon bought a mountain of comics! Change \"un libro\" to plural with its indefinite article.",
+      "explanationEs": "Un libro → unos libros.",
+      "explanationEn": "Un libro → unos libros.",
+      "sourceLabelEs": "Singular",
+      "sourceLabelEn": "Singular",
+      "sourceWord": "un libro",
+      "targetDirectionEs": "Plural con artículo indefinido",
+      "targetDirectionEn": "Plural with indefinite article",
+      "acceptedAnswers": [
+        "unos libros"
+      ],
+      "tileHints": [
+        "unos",
+        "unas",
+        "libros",
+        "libro"
+      ]
+    },
+    {
+      "id": "u4-e9",
+      "unitId": 4,
+      "block": "practice",
+      "mechanic": "roleplay_dialogue",
+      "sceneId": "taquilla_tienda",
+      "promptEs": "¡Despegue inminente! Completa la conversación con artículos indefinidos de clasificación y aproximación.",
+      "promptEn": "Blastoff soon! Complete the conversation with classification and approximation articles.",
+      "explanationEs": "Clasificación: \"una nave espacial\"; aproximación masculina: \"unos cinco minutos\".",
+      "explanationEn": "Classification: \"una nave espacial\"; masculine approximation: \"unos cinco minutos\".",
+      "lines": [
+        {
+          "speaker": "estudiante",
+          "speakerName": "Leo",
+          "textEs": "Profe, ¿ese platillo brillante es {0} nave espacial?",
+          "textEn": "Teacher, is that shiny saucer {0} spaceship?"
+        },
+        {
+          "speaker": "profesor",
+          "speakerName": "Prof. Eduardo Soto",
+          "textEs": "¡Sí! Y despega dentro de {1} cinco minutos.",
+          "textEn": "Yes! And it blasts off in about {1} five minutes."
+        }
+      ],
+      "blanks": [
+        {
+          "id": "b1",
+          "options": [
+            "una",
+            "un",
+            "unas"
+          ],
+          "correctOption": "una"
+        },
+        {
+          "id": "b2",
+          "options": [
+            "unos",
+            "unas",
+            "un"
+          ],
+          "correctOption": "unos"
+        }
+      ]
+    },
+    {
+      "id": "u4-e10",
+      "unitId": 4,
+      "block": "exceptions",
+      "mechanic": "scene_click_tag",
+      "sceneId": "taquilla_tienda",
+      "promptEs": "¡Atención a la eufonía! Toca el cuadro del águila robótica y el paraguas en la tienda y elige \"un\" o \"una\".",
+      "promptEn": "Watch out for euphony! Tap the robotic eagle picture and the umbrella in the shop and pick \"un\" or \"una\".",
+      "attentionEs": "¡ATENCIÓN! \"Águila\" es femenina, pero como empieza por a- tónica, en singular usamos \"un águila\" (¡y nunca \"una águila\"!).",
+      "attentionEn": "ATTENTION! \"Águila\" is feminine, but starting with stressed a- takes \"un águila\" in singular.",
+      "explanationEs": "Se dice \"un águila robótica\" (eufonía por a- tónica) y \"un paraguas\" (masculino).",
+      "explanationEn": "Say \"un águila\" (euphony) and \"un paraguas\" (masculine).",
+      "tags": [
+        "un",
+        "una"
+      ],
+      "targets": [
+        {
+          "objectId": "cuadro_aguila",
+          "labelEs": "águila robótica",
+          "labelEn": "robotic eagle",
+          "correctTag": "un"
+        },
+        {
+          "objectId": "paraguas",
+          "labelEs": "paraguas",
+          "labelEn": "umbrella",
+          "correctTag": "un"
+        }
+      ]
+    },
+    {
+      "id": "u4-e11",
+      "unitId": 4,
+      "block": "exceptions",
+      "mechanic": "spot_the_error",
+      "sceneId": "taquilla_tienda",
+      "promptEs": "¡Un caballero medieval busca utilería para la obra escolar! Corrige el error de eufonía en la frase.",
+      "promptEn": "A medieval knight needs a prop for the school play! Fix the euphony error in the sentence.",
+      "attentionEs": "¡ATENCIÓN! \"Hacha\" empieza por ha- tónica: en singular decimos \"un hacha de juguete\", pero si ponemos un adjetivo delante decimos \"una pequeña hacha\".",
+      "attentionEn": "ATTENTION! \"Hacha\" starts with stressed ha-: \"un hacha\", or with an adjective before, \"una pequeña hacha\".",
+      "explanationEs": "Como \"hacha\" empieza por ha- tónica, en singular lleva \"un\": \"Necesito un hacha de juguete para la obra.\"",
+      "explanationEn": "Because \"hacha\" begins with stressed ha-, singular uses \"un\": \"un hacha de juguete\".",
+      "tokens": [
+        "Necesito",
+        "una",
+        "hacha",
+        "de",
+        "juguete",
+        "para",
+        "la",
+        "obra."
+      ],
+      "errorIndex": 1,
+      "correctionOptions": [
+        "un",
+        "unos",
+        "el"
+      ],
+      "correctReplacement": "un"
+    },
+    {
+      "id": "u4-e12",
+      "unitId": 4,
+      "block": "exceptions",
+      "mechanic": "tray_sort",
+      "sceneId": "taquilla_tienda",
+      "promptEs": "¡Prueba maestra del sonido! Separa qué expresiones llevan \"un\", \"una\" o \"unas\".",
+      "promptEn": "Master sound test! Sort which phrases take \"un\", \"una\", or \"unas\".",
+      "attentionEs": "¡ATENCIÓN! Con adjetivo delante o en plural vuelve \"una / unas\": una buena aula, una pequeña hacha, unas águilas.",
+      "attentionEn": "ATTENTION! With a preceding adjective or in plural, \"una / unas\" returns: una buena aula, una pequeña hacha, unas águilas.",
+      "explanationEs": "Un águila, un aula y un ama de casa (a- tónica pegada al artículo); una buena aula y una pequeña hacha (hay adjetivo en medio); unas águilas (plural femenino).",
+      "explanationEn": "Un águila/aula/ama de casa; una buena aula/pequeña hacha (adjective intervenes); unas águilas (fem. pl.).",
+      "trays": [
+        {
+          "id": "un",
+          "labelEs": "un",
+          "labelEn": "un"
+        },
+        {
+          "id": "una",
+          "labelEs": "una",
+          "labelEn": "una"
+        },
+        {
+          "id": "unas",
+          "labelEs": "unas",
+          "labelEn": "unas"
+        }
+      ],
+      "items": [
+        {
+          "id": "eu1",
+          "textEs": "águila robótica",
+          "hintEn": "robotic eagle",
+          "correctTrayId": "un"
+        },
+        {
+          "id": "eu2",
+          "textEs": "buena aula mágica",
+          "hintEn": "good magic classroom",
+          "correctTrayId": "una"
+        },
+        {
+          "id": "eu3",
+          "textEs": "águilas gigantes",
+          "hintEn": "giant eagles",
+          "correctTrayId": "unas"
+        },
+        {
+          "id": "eu4",
+          "textEs": "aula secreta",
+          "hintEn": "secret classroom",
+          "correctTrayId": "un"
+        },
+        {
+          "id": "eu5",
+          "textEs": "pequeña hacha de espuma",
+          "hintEn": "small foam axe",
+          "correctTrayId": "una"
+        },
+        {
+          "id": "eu6",
+          "textEs": "ama de casa superheroína",
+          "hintEn": "superhero homemaker",
+          "correctTrayId": "un"
+        }
+      ]
+    },
+    {
+      "id": "u4-e13",
+      "unitId": 4,
+      "block": "final",
+      "isFinalTest": true,
+      "mechanic": "word_transform",
+      "sceneId": "taquilla_tienda",
+      "promptEs": "Prueba final 1 de 4: escribe el plural con artículo indefinido de \"un águila\" (¡recuerda su verdadero género!).",
+      "promptEn": "Final test 1 of 4: write the plural with indefinite article of \"un águila\" (remember its true gender!).",
+      "explanationEs": "\"Águila\" es femenina, así que en plural recupera \"unas\": unas águilas.",
+      "explanationEn": "\"Águila\" is feminine, so its plural takes \"unas\": unas águilas.",
+      "sourceLabelEs": "Singular (eufonía)",
+      "sourceLabelEn": "Singular (euphony)",
+      "sourceWord": "un águila",
+      "targetDirectionEs": "Plural con artículo indefinido",
+      "targetDirectionEn": "Plural with indefinite article",
+      "acceptedAnswers": [
+        "unas águilas"
+      ],
+      "tileHints": [
+        "unas",
+        "unos",
+        "águilas",
+        "aguilas"
+      ]
+    },
+    {
+      "id": "u4-e14",
+      "unitId": 4,
+      "block": "final",
+      "isFinalTest": true,
+      "mechanic": "spot_the_error",
+      "sceneId": "taquilla_tienda",
+      "promptEs": "Prueba final 2 de 4: encuentra y corrige el error en la entrada de la escuela de hechizos.",
+      "promptEn": "Final test 2 of 4: spot and fix the error at the magic school entrance.",
+      "explanationEs": "\"Aula\" empieza por a- tónica: en singular decimos \"un aula mágica\".",
+      "explanationEn": "\"Aula\" starts with stressed a-: \"un aula mágica\".",
+      "tokens": [
+        "Hoy",
+        "descubrimos",
+        "una",
+        "aula",
+        "mágica",
+        "llena",
+        "de",
+        "dragones."
+      ],
+      "errorIndex": 2,
+      "correctionOptions": [
+        "un",
+        "unos",
+        "las"
+      ],
+      "correctReplacement": "un"
+    },
+    {
+      "id": "u4-e15",
+      "unitId": 4,
+      "block": "final",
+      "isFinalTest": true,
+      "mechanic": "roleplay_dialogue",
+      "sceneId": "estudio_profesor",
+      "promptEs": "Prueba final 3 de 4: en el estudio del Prof. Eduardo Soto, completa el diálogo sin pistas.",
+      "promptEn": "Final test 3 of 4: in Prof. Eduardo Soto’s study, complete the dialogue with no hints.",
+      "explanationEs": "Con adjetivo delante de \"hacha\" se usa \"una\" (una pequeña hacha) y para aproximación femenina \"unas\" (unas quince estrellas).",
+      "explanationEn": "With an adjective before \"hacha\" use \"una\", and for feminine approximation use \"unas\".",
+      "lines": [
+        {
+          "speaker": "estudiante",
+          "speakerName": "Sofía",
+          "textEs": "Profe, encontré {0} pequeña hacha de cartón para mi disfraz de vikinga.",
+          "textEn": "Teacher, I found {0} small cardboard axe for my Viking costume."
+        },
+        {
+          "speaker": "profesor",
+          "speakerName": "Prof. Eduardo Soto",
+          "textEs": "¡Súper! Ponle {1} quince estrellas brillantes y quedará épica.",
+          "textEn": "Super! Put about {1} fifteen shiny stars on it and it will look epic."
+        }
+      ],
+      "blanks": [
+        {
+          "id": "b1",
+          "options": [
+            "una",
+            "un",
+            "unos"
+          ],
+          "correctOption": "una"
+        },
+        {
+          "id": "b2",
+          "options": [
+            "unas",
+            "unos",
+            "una"
+          ],
+          "correctOption": "unas"
+        }
+      ]
+    },
+    {
+      "id": "u4-e16",
+      "unitId": 4,
+      "block": "final",
+      "isFinalTest": true,
+      "mechanic": "tray_sort",
+      "sceneId": "taquilla_tienda",
+      "promptEs": "Prueba final 4 de 4: clasifica rápidamente estos sustantivos en \"un\", \"una\", \"unos\" o \"unas\" sin pistas.",
+      "promptEn": "Final test 4 of 4: quickly classify these nouns into \"un\", \"una\", \"unos\", or \"unas\" with no hints.",
+      "explanationEs": "Un hacha (eufonía), una foto (femenino en -o), unos veinte robots (aproximación masc.), unas tijeras (siempre plural fem.), un mapa (masc. en -a), una buena aula (adjetivo delante).",
+      "explanationEn": "Un hacha, una foto, unos veinte robots, unas tijeras, un mapa, una buena aula.",
+      "trays": [
+        {
+          "id": "un",
+          "labelEs": "un",
+          "labelEn": "un"
+        },
+        {
+          "id": "una",
+          "labelEs": "una",
+          "labelEn": "una"
+        },
+        {
+          "id": "unos",
+          "labelEs": "unos",
+          "labelEn": "unos"
+        },
+        {
+          "id": "unas",
+          "labelEs": "unas",
+          "labelEn": "unas"
+        }
+      ],
+      "items": [
+        {
+          "id": "fi1",
+          "textEs": "hacha (de juguete)",
+          "correctTrayId": "un"
+        },
+        {
+          "id": "fi2",
+          "textEs": "foto (de un alien)",
+          "correctTrayId": "una"
+        },
+        {
+          "id": "fi3",
+          "textEs": "veinte robots",
+          "correctTrayId": "unos"
+        },
+        {
+          "id": "fi4",
+          "textEs": "tijeras (mágicas)",
+          "correctTrayId": "unas"
+        },
+        {
+          "id": "fi5",
+          "textEs": "mapa (pirata)",
+          "correctTrayId": "un"
+        },
+        {
+          "id": "fi6",
+          "textEs": "buena aula",
+          "correctTrayId": "una"
+        }
+      ]
+    }
+  ]
+}

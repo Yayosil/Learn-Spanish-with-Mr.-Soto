@@ -43,7 +43,31 @@ import {
   createWoodenDesk,
 } from './props';
 
+import {
+  createAlienFigure,
+  createClumsyRobotFigure,
+  createConfettiBurstSystem,
+  createCrownPenguinFigure,
+  createDancingBookStack,
+  createMiniTRexFigure,
+  createPaperAirplane,
+  createToyUfoFigure,
+  createWindowVisitor,
+  type ConfettiBurstHandle,
+  type DancingBooksHandle,
+  type PaperAirplaneHandle,
+  type PlayfulToyHandle,
+  type WindowVisitorHandle,
+} from './playfulToys';
+
 export type CameraFocus = 'professor' | 'exercise';
+
+export type EasterEggId =
+  | 'easter_prof_boop'
+  | 'easter_mug'
+  | 'easter_lamp'
+  | 'easter_window'
+  | 'easter_books';
 
 export interface StageMonigoteSpec {
   role: MonigoteRole;
@@ -161,6 +185,7 @@ export interface SceneManagerCallbacks {
   onObjectHover?: (objectId: string | null) => void;
   onAnchorsUpdate?: (anchors: ProjectedAnchor[]) => void;
   onProfesorAnchorUpdate?: (anchor: ProjectedPoint) => void;
+  onEasterEggTrigger?: (eggId: EasterEggId, variant?: 'dino' | 'ufo') => void;
   onContextLost?: (lost: boolean) => void;
 }
 
@@ -177,6 +202,8 @@ export class CozySceneManager {
   private sceneGroups = new Map<SceneId, THREE.Group>();
   private sceneInteractables = new Map<SceneId, InteractableEntry[]>();
   private sceneAnimatedMonigotes = new Map<SceneId, AnimatedMonigoteHandle[]>();
+  private scenePlayfulToys = new Map<SceneId, PlayfulToyHandle[]>();
+  private sceneEasterHitMeshes = new Map<SceneId, THREE.Mesh[]>();
   private currentSceneId: SceneId = 'estudio_profesor';
 
   // Persistent bottom-left Profesor Eduardo Soto avatar (active during lessons)
@@ -189,6 +216,17 @@ export class CozySceneManager {
   private familyTreeHandle: WoodenFamilyTreeHandle | null = null;
   private dynamicMonigotes: AnimatedMonigoteHandle[] = [];
   private activeStageKey = '';
+
+  // Playful classroom animation systems & easter egg props
+  private confettiBurst!: ConfettiBurstHandle;
+  private paperAirplane!: PaperAirplaneHandle;
+  private windowVisitor: WindowVisitorHandle | null = null;
+  private dancingBooks: DancingBooksHandle | null = null;
+  private bookshelfPlush: PlayfulToyHandle | null = null;
+  private lampLight: THREE.PointLight | null = null;
+  private discoLampMeshes: THREE.MeshStandardMaterial[] = [];
+  private discoTimer = 0;
+  private lastEasterTriggerMs = 0;
 
   // Smooth cubic-eased camera choreography ('professor' <-> 'exercise')
   private cameraFocus: CameraFocus = 'exercise';
@@ -293,6 +331,12 @@ export class CozySceneManager {
     this.cornerProfesor.group.visible = false;
     this.scene.add(this.cornerProfesor.group);
 
+    // Pooled 3D low-poly confetti burst + gliding classroom paper airplane
+    this.confettiBurst = createConfettiBurstSystem();
+    this.scene.add(this.confettiBurst.group);
+    this.paperAirplane = createPaperAirplane(this.palette);
+    this.scene.add(this.paperAirplane.group);
+
     this.setScene('estudio_profesor', true);
 
     if (!this.isSoftwareGl) {
@@ -345,10 +389,29 @@ export class CozySceneManager {
     profFill.position.set(-3.5, 3.2, 5.2);
     this.scene.add(profFill);
 
-    // Cozy warm desk lamp point light
-    const lampLight = new THREE.PointLight(0xffc978, 1.75, 10, 1.7);
-    lampLight.position.set(1.75, 2.25, 0.4);
-    this.scene.add(lampLight);
+    // Cozy warm desk lamp point light (also powers disco easter-egg party colors!)
+    this.lampLight = new THREE.PointLight(0xffc978, 1.75, 10, 1.7);
+    this.lampLight.position.set(1.75, 2.25, 0.4);
+    this.scene.add(this.lampLight);
+  }
+
+  private registerEasterEggHitbox(
+    sceneId: SceneId,
+    eggId: EasterEggId,
+    parent: THREE.Object3D,
+    size: [number, number, number],
+    offset: [number, number, number]
+  ): void {
+    const hit = new THREE.Mesh(
+      new THREE.BoxGeometry(size[0], size[1], size[2]),
+      new THREE.MeshBasicMaterial({ visible: false })
+    );
+    hit.position.set(offset[0], offset[1], offset[2]);
+    hit.userData.easterEggId = eggId;
+    parent.add(hit);
+    const list = this.sceneEasterHitMeshes.get(sceneId) ?? [];
+    list.push(hit);
+    this.sceneEasterHitMeshes.set(sceneId, list);
   }
 
   private registerInteractable(
@@ -469,6 +532,23 @@ export class CozySceneManager {
     clock.position.set(2.95, 2.85, -3.95);
     root.add(clock);
 
+    // Friendly mini alien & toy UFO keeping Profesor Soto company on the title screen
+    const studioAlien = createAlienFigure(p);
+    studioAlien.group.scale.setScalar(0.82);
+    studioAlien.group.position.set(-1.38, 0.96, -0.58);
+    studioAlien.group.rotation.y = 0.42;
+    root.add(studioAlien.group);
+
+    const studioUfo = createToyUfoFigure(p);
+    studioUfo.group.scale.setScalar(0.75);
+    studioUfo.group.position.set(1.02, 0.96, -0.82);
+    root.add(studioUfo.group);
+    this.scenePlayfulToys.set(id, [studioAlien, studioUfo]);
+
+    // Also register studio lamp & mug as easter eggs
+    this.registerEasterEggHitbox(id, 'easter_lamp', lamp, [0.65, 0.9, 0.65], [0, 0.42, 0]);
+    this.registerEasterEggHitbox(id, 'easter_mug', mug, [0.42, 0.45, 0.42], [0, 0.16, 0]);
+
     this.sceneGroups.set(id, root);
     this.scene.add(root);
   }
@@ -485,10 +565,17 @@ export class CozySceneManager {
     // Warm cream classroom shell matching concept image
     root.add(createRoomShell(p, p.wallCream, 9.8, 8.6, 5.4));
 
-    // Left wooden bookshelf filled with books & potted plants
+    // Left wooden bookshelf filled with books & potted plants + cute plush Mini T-Rex!
     const leftShelf = createClassroomBookshelf(p);
     leftShelf.position.set(-3.45, 0, -3.55);
     root.add(leftShelf);
+
+    // Cute plush dinosaur sitting on top shelf nodding on every correct answer!
+    this.bookshelfPlush = createMiniTRexFigure(p);
+    this.bookshelfPlush.group.scale.setScalar(0.78);
+    this.bookshelfPlush.group.position.set(-3.45, 2.95, -3.48);
+    this.bookshelfPlush.group.rotation.y = 0.55;
+    root.add(this.bookshelfPlush.group);
 
     // Center-back green chalkboard with soft white chalk tree-branch sketch (matching concept art!)
     const boardGroup = new THREE.Group();
@@ -503,7 +590,7 @@ export class CozySceneManager {
     boardGroup.position.set(-0.35, 2.68, -4.08);
     root.add(boardGroup);
 
-    // Right background desk with articulated warm cream/wood lamp
+    // Right background desk with articulated warm cream/wood lamp (DISCO EASTER EGG!)
     const backRightDesk = createWoodenDesk(p, 1.9, 0.95, 0.9);
     backRightDesk.position.set(2.35, 0, -3.25);
     root.add(backRightDesk);
@@ -512,23 +599,61 @@ export class CozySceneManager {
     artLamp.scale.setScalar(1.18);
     artLamp.position.set(2.45, 0.9, -3.25);
     artLamp.rotation.y = -0.25;
+    // Clone shade/bulb material so disco colors pulse cleanly
+    artLamp.traverse((child) => {
+      if (child instanceof THREE.Mesh && child.material instanceof THREE.MeshStandardMaterial) {
+        if (child.material === p.lampGlow || child.material === p.ceramicCream) {
+          const cloned = child.material.clone();
+          child.material = cloned;
+          this.discoLampMeshes.push(cloned);
+        }
+      }
+    });
     root.add(artLamp);
+    this.registerEasterEggHitbox(id, 'easter_lamp', artLamp, [0.9, 1.1, 0.9], [0, 0.48, 0]);
 
-    const backNotebook = createOpenNotebook(p);
-    backNotebook.scale.setScalar(0.8);
-    backNotebook.position.set(1.88, 0.9, -3.12);
-    root.add(backNotebook);
+    // Dancing stack of colorful books & pencils on main classroom desk right side (EASTER EGG!)
+    this.dancingBooks = createDancingBookStack(p);
+    this.dancingBooks.group.position.set(2.12, 0.96, -0.82);
+    this.dancingBooks.group.rotation.y = -0.35;
+    root.add(this.dancingBooks.group);
+    this.registerEasterEggHitbox(
+      id,
+      'easter_books',
+      this.dancingBooks.group,
+      [0.95, 0.65, 0.65],
+      [0.1, 0.24, 0]
+    );
 
-    // Bright sunlit window on the right wall + potted plant on sill (matching concept art)
+    // Playful toy figures accenting classroom corners (Green Alien & Crowned Penguin)
+    const shelfAlien = createAlienFigure(p);
+    shelfAlien.group.scale.setScalar(0.68);
+    shelfAlien.group.position.set(1.78, 0.9, -3.12);
+    shelfAlien.group.rotation.y = -0.38;
+    root.add(shelfAlien.group);
+
+    const deskPenguin = createCrownPenguinFigure(p);
+    deskPenguin.group.scale.setScalar(0.62);
+    deskPenguin.group.position.set(-1.72, 0.96, -1.05);
+    deskPenguin.group.rotation.y = 0.42;
+    root.add(deskPenguin.group);
+    this.scenePlayfulToys.set(id, [this.bookshelfPlush, shelfAlien, deskPenguin]);
+
+    // Bright sunlit window on the right wall + Dino/UFO peeking easter egg + potted plant on sill
     const rightWindow = createSunlitWindow(p);
     rightWindow.scale.setScalar(1.12);
-    rightWindow.position.set(4.72, 2.65, -1.6);
+    rightWindow.position.set(4.72, 2.55, -2.55);
     rightWindow.rotation.y = -Math.PI / 2;
     root.add(rightWindow);
+    this.registerEasterEggHitbox(id, 'easter_window', rightWindow, [2.4, 2.2, 0.85], [0, -0.05, 0.25]);
+
+    this.windowVisitor = createWindowVisitor(p);
+    this.windowVisitor.group.position.set(4.1, 2.25, -2.52);
+    root.add(this.windowVisitor.group);
 
     const sillPlant = createPottedPlant(p);
     sillPlant.scale.setScalar(0.92);
-    sillPlant.position.set(4.35, 1.48, -1.9);
+    sillPlant.position.set(4.35, 1.38, -2.88);
     root.add(sillPlant);
 
     // Large light-oak foreground classroom desk holding the 3D Family Tree or Profession Monigotes
@@ -623,6 +748,29 @@ export class CozySceneManager {
     root.add(vitrina);
     this.registerInteractable(id, 'vitrina_animales', 'vitrina de animales', vitrina, [1.9, 1.8, 0.85], [0, 0.9, 0], [0, 1.92, 0]);
 
+    // Fun kid-friendly low-poly figures decorating Unit 2 classroom (Crowned Penguin + Mini T-Rex + Clumsy Robot)
+    const u2Dino = createMiniTRexFigure(p);
+    u2Dino.group.scale.setScalar(0.92);
+    u2Dino.group.position.set(2.0, 1.75, -1.45);
+    u2Dino.group.rotation.y = -0.45;
+    root.add(u2Dino.group);
+
+    const u2Penguin = createCrownPenguinFigure(p);
+    u2Penguin.group.scale.setScalar(0.85);
+    u2Penguin.group.position.set(2.72, 1.75, -1.62);
+    u2Penguin.group.rotation.y = -0.5;
+    root.add(u2Penguin.group);
+
+    const u2Robot = createClumsyRobotFigure(p);
+    u2Robot.group.scale.setScalar(0.85);
+    u2Robot.group.position.set(-1.55, 0.96, -0.82);
+    u2Robot.group.rotation.y = 0.35;
+    root.add(u2Robot.group);
+    this.scenePlayfulToys.set(id, [u2Dino, u2Penguin, u2Robot]);
+
+    // Easter egg hitboxes on non-active-target moments
+    this.registerEasterEggHitbox(id, 'easter_lamp', lampara, [0.6, 0.82, 0.6], [0, 0.38, 0]);
+
     this.sceneGroups.set(id, root);
     this.scene.add(root);
   }
@@ -711,6 +859,20 @@ export class CozySceneManager {
     root.add(sillas);
     this.registerInteractable(id, 'sillas_2', '2 sillas', sillas, [0.95, 1.2, 0.95], [2.55, 0.6, -0.35], [2.55, 1.35, -0.35]);
 
+    // Playful Clumsy Robot & Toy UFO inspecting the inventory table!
+    const u3Robot = createClumsyRobotFigure(p);
+    u3Robot.group.scale.setScalar(1.05);
+    u3Robot.group.position.set(-2.15, 0.96, -1.2);
+    u3Robot.group.rotation.y = 0.52;
+    root.add(u3Robot.group);
+
+    const u3Ufo = createToyUfoFigure(p);
+    u3Ufo.group.scale.setScalar(0.95);
+    u3Ufo.group.position.set(2.1, 0.96, -1.15);
+    root.add(u3Ufo.group);
+    this.scenePlayfulToys.set(id, [u3Robot, u3Ufo]);
+    this.registerEasterEggHitbox(id, 'easter_lamp', lamp, [0.6, 0.82, 0.6], [0, 0.38, 0]);
+
     this.sceneGroups.set(id, root);
     this.scene.add(root);
   }
@@ -741,12 +903,23 @@ export class CozySceneManager {
     vendor.group.position.set(-0.25, 0.58, -1.75);
     root.add(vendor.group);
 
-    // Animated customer monigote browsing near right side
+    // Animated customer monigote + curious Green Alien browsing the shop!
     const customer = createMonigote('estudiante', p, anisotropy, { scale: 1.55, phaseOffset: 2.1 });
     customer.group.position.set(2.35, 0.0, -1.55);
     customer.group.rotation.y = -0.55;
     root.add(customer.group);
     this.sceneAnimatedMonigotes.set(id, [vendor, customer]);
+
+    const shopAlien = createAlienFigure(p);
+    shopAlien.group.scale.setScalar(1.25);
+    shopAlien.group.position.set(1.25, 1.1, -0.95);
+    shopAlien.group.rotation.y = -0.35;
+    root.add(shopAlien.group);
+    const shopUfo = createToyUfoFigure(p);
+    shopUfo.group.scale.setScalar(0.85);
+    shopUfo.group.position.set(-1.75, 1.1, -1.0);
+    root.add(shopUfo.group);
+    this.scenePlayfulToys.set(id, [shopAlien, shopUfo]);
 
     const cartel = createFramedArtwork(p, anisotropy, 1.18, 1.0, '', '', '#2f4b3e', '#d7c79e', 'aforo');
     cartel.position.set(-2.0, 2.7, -3.95);
@@ -835,6 +1008,19 @@ export class CozySceneManager {
     root.add(companionB.group);
     this.sceneAnimatedMonigotes.set(id, [companionA, companionB]);
 
+    // Kid-friendly Crowned Penguin & Mini T-Rex hanging out at the juice café!
+    const cafePenguin = createCrownPenguinFigure(p);
+    cafePenguin.group.scale.setScalar(0.92);
+    cafePenguin.group.position.set(-1.42, 0.97, -0.78);
+    cafePenguin.group.rotation.y = 0.45;
+    root.add(cafePenguin.group);
+    const cafeDino = createMiniTRexFigure(p);
+    cafeDino.group.scale.setScalar(0.88);
+    cafeDino.group.position.set(1.45, 0.97, -0.72);
+    cafeDino.group.rotation.y = -0.5;
+    root.add(cafeDino.group);
+    this.scenePlayfulToys.set(id, [cafePenguin, cafeDino]);
+
     const menu = createChalkboard(p, 2.5, 1.45);
     menu.position.set(1.85, 2.6, -3.95);
     root.add(menu);
@@ -852,17 +1038,17 @@ export class CozySceneManager {
     tazas.add(c1, c2);
     tazas.position.set(-0.55, 0.97, -0.5);
     root.add(tazas);
-    this.registerInteractable(id, 'tazas_cafe', 'tazas de café', tazas, [0.75, 0.42, 0.5], [0, 0.18, 0], [0, 0.48, 0]);
+    this.registerInteractable(id, 'tazas_cafe', 'chocolate caliente', tazas, [0.75, 0.42, 0.5], [0, 0.18, 0], [0, 0.48, 0]);
 
     const azucar = createSugarBowl(p);
     azucar.position.set(0.05, 0.97, -0.78);
     root.add(azucar);
     this.registerInteractable(id, 'azucarero', 'azúcar', azucar, [0.34, 0.32, 0.34], [0, 0.14, 0], [0, 0.38, 0]);
 
-    const vino = createBottle(p);
-    vino.position.set(0.75, 0.97, -0.75);
-    root.add(vino);
-    this.registerInteractable(id, 'botella_vino', 'vino', vino, [0.36, 0.58, 0.36], [0, 0.28, 0], [0, 0.65, 0]);
+    const jugo = createBottle(p);
+    jugo.position.set(0.75, 0.97, -0.75);
+    root.add(jugo);
+    this.registerInteractable(id, 'jugo_espacial', 'jugo galáctico', jugo, [0.36, 0.58, 0.36], [0, 0.28, 0], [0, 0.65, 0]);
 
     const periodico = new THREE.Group();
     const newsTex = createLabelCardTexture('', '', '#f5ebd6', '#4f433a', anisotropy, 'newspaper');
@@ -1069,25 +1255,72 @@ export class CozySceneManager {
 
   public triggerCorrectReaction(): void {
     this.cornerProfesor.setMood('correct');
+    // Launch low-poly 3D confetti burst at the diorama centerpiece!
+    const preset = CAMERA_PRESETS[this.currentSceneId];
+    this.confettiBurst.trigger(preset.lookAt);
+
     if (this.currentSceneId === 'galeria_personas') {
       if (this.activeStageKey === 'family_tree') {
         this.familyTreeHandle?.triggerCelebrate();
       } else {
-        this.dynamicMonigotes.forEach((m) => m.hop());
+        this.dynamicMonigotes.forEach((m) => m.celebrateSpin());
       }
     } else {
       const anims = this.sceneAnimatedMonigotes.get(this.currentSceneId) ?? [];
-      anims.forEach((m) => m.hop());
+      anims.forEach((m) => m.celebrateSpin());
     }
+    const toys = this.scenePlayfulToys.get(this.currentSceneId) ?? [];
+    toys.forEach((t) => t.celebrateSpin());
   }
 
   public triggerWrongReaction(): void {
     this.cornerProfesor.setMood('incorrect');
+    if (this.currentSceneId === 'galeria_personas') {
+      if (this.activeStageKey === 'family_tree') {
+        this.familyTreeHandle?.triggerConfused();
+      } else {
+        this.dynamicMonigotes.forEach((m) => m.confusedWobble());
+      }
+    } else {
+      const anims = this.sceneAnimatedMonigotes.get(this.currentSceneId) ?? [];
+      anims.forEach((m) => m.confusedWobble());
+    }
+    const toys = this.scenePlayfulToys.get(this.currentSceneId) ?? [];
+    toys.forEach((t) => t.confusedWobble());
   }
 
   public triggerMonigoteHop(objectId: string): void {
     const match = this.dynamicMonigotes.find((m) => m.objectId === objectId);
     match?.hop();
+  }
+
+  /**
+   * Triggers a playful classroom 3D easter egg with ~1.8s cooldown (never affects active exercise!).
+   */
+  public triggerEasterEgg(eggId: EasterEggId): boolean {
+    const now = performance.now();
+    if (now - this.lastEasterTriggerMs < 1800) {
+      return false;
+    }
+    this.lastEasterTriggerMs = now;
+
+    let variant: 'dino' | 'ufo' | undefined;
+    if (eggId === 'easter_prof_boop') {
+      this.cornerProfesor.triggerBoop();
+      this.titleProfesor?.triggerBoop();
+    } else if (eggId === 'easter_mug') {
+      this.cornerProfesor.triggerMugFall();
+      this.titleProfesor?.triggerMugFall();
+    } else if (eggId === 'easter_lamp') {
+      this.discoTimer = 2.05;
+    } else if (eggId === 'easter_window') {
+      variant = this.windowVisitor?.triggerPeek() ?? 'dino';
+    } else if (eggId === 'easter_books') {
+      this.dancingBooks?.triggerDance();
+    }
+
+    this.callbacks.onEasterEggTrigger?.(eggId, variant);
+    return true;
   }
 
   /**
@@ -1235,27 +1468,120 @@ export class CozySceneManager {
         if (sig !== this.lastProfAnchorSig) {
           this.lastProfAnchorSig = sig;
           this.callbacks.onProfesorAnchorUpdate({ x, y, visible });
+          this.exportEasterCoordsToDom(rect);
         }
       }
     }
   }
 
-  private raycastAt(clientX: number, clientY: number): string | null {
-    const entries = this.sceneInteractables.get(this.currentSceneId) ?? [];
-    if (!entries.length) return null;
+  /**
+   * Projects key playful easter-egg hit centers to body dataset for deterministic inspection
+   * (zero visual UI; real pointerdown raycasting still runs through Three.js).
+   */
+  private exportEasterCoordsToDom(rect: DOMRect): void {
+    const coords: Record<string, { x: number; y: number }> = {};
+    const projectMesh = (key: string, mesh: THREE.Object3D | null | undefined) => {
+      if (!mesh) return;
+      mesh.updateWorldMatrix(true, false);
+      _projVec.set(0, 0, 0);
+      mesh.localToWorld(_projVec);
+      _projVec.project(this.camera);
+      if (_projVec.z >= -1 && _projVec.z <= 1) {
+        coords[key] = {
+          x: Math.round(rect.left + ((_projVec.x + 1) / 2) * rect.width),
+          y: Math.round(rect.top + ((-_projVec.y + 1) / 2) * rect.height),
+        };
+      }
+    };
 
+    if (this.lessonMode) {
+      projectMesh('easter_prof_boop', this.cornerProfesor.headHitMesh);
+      projectMesh('easter_mug', this.cornerProfesor.mugHitMesh);
+    } else if (this.titleProfesor) {
+      projectMesh('easter_prof_boop', this.titleProfesor.headHitMesh);
+      projectMesh('easter_mug', this.titleProfesor.mugHitMesh);
+    }
+
+    const sceneEggs = this.sceneEasterHitMeshes.get(this.currentSceneId) ?? [];
+    for (const m of sceneEggs) {
+      const id = m.userData.easterEggId as string | undefined;
+      if (id && !coords[id]) {
+        projectMesh(id, m);
+      }
+    }
+
+    document.body.dataset.easterCoords = JSON.stringify(coords);
+  }
+
+  private getActiveEasterHitMeshes(): THREE.Mesh[] {
+    const list: THREE.Mesh[] = [];
+    if (this.lessonMode) {
+      list.push(this.cornerProfesor.headHitMesh, this.cornerProfesor.mugHitMesh);
+    } else if (this.currentSceneId === 'estudio_profesor' && this.titleProfesor) {
+      list.push(this.titleProfesor.headHitMesh, this.titleProfesor.mugHitMesh);
+    }
+    const sceneEggs = this.sceneEasterHitMeshes.get(this.currentSceneId);
+    if (sceneEggs) {
+      list.push(...sceneEggs);
+    }
+    return list;
+  }
+
+  private raycastHit(
+    clientX: number,
+    clientY: number
+  ): { objectId: string | null; easterEggId: EasterEggId | null } {
     const rect = this.renderer.domElement.getBoundingClientRect();
-    if (rect.width <= 0 || rect.height <= 0) return null;
+    if (rect.width <= 0 || rect.height <= 0) {
+      return { objectId: null, easterEggId: null };
+    }
 
     _mouseNdc.x = ((clientX - rect.left) / rect.width) * 2 - 1;
     _mouseNdc.y = -((clientY - rect.top) / rect.height) * 2 + 1;
-
     this.raycaster.setFromCamera(_mouseNdc, this.camera);
-    const hitMeshes = entries.map((e) => e.hitMesh);
-    const hits = this.raycaster.intersectObjects(hitMeshes, false);
-    if (!hits.length) return null;
-    const hitId = hits[0].object.userData.objectId as string | undefined;
-    return hitId ?? null;
+
+    // 1. Always check active exercise targets FIRST so easter eggs never interfere with answers
+    const entries = this.sceneInteractables.get(this.currentSceneId) ?? [];
+    const activeTargetMeshes = entries
+      .filter((e) => this.activeTargetIds.has(e.objectId))
+      .map((e) => e.hitMesh);
+    if (activeTargetMeshes.length) {
+      const targetHits = this.raycaster.intersectObjects(activeTargetMeshes, false);
+      if (targetHits.length) {
+        return {
+          objectId: (targetHits[0].object.userData.objectId as string) ?? null,
+          easterEggId: null,
+        };
+      }
+    }
+
+    // 2. Check playful classroom easter eggs (Prof Soto forehead boop, mug, lamp, window, books)
+    const eggMeshes = this.getActiveEasterHitMeshes();
+    if (eggMeshes.length) {
+      const eggHits = this.raycaster.intersectObjects(eggMeshes, false);
+      if (eggHits.length) {
+        const eggId = eggHits[0].object.userData.easterEggId as EasterEggId | undefined;
+        if (eggId) {
+          return { objectId: null, easterEggId: eggId };
+        }
+      }
+    }
+
+    // 3. Fallback to any other scene interactable
+    if (entries.length) {
+      const hits = this.raycaster.intersectObjects(
+        entries.map((e) => e.hitMesh),
+        false
+      );
+      if (hits.length) {
+        return {
+          objectId: (hits[0].object.userData.objectId as string) ?? null,
+          easterEggId: null,
+        };
+      }
+    }
+
+    return { objectId: null, easterEggId: null };
   }
 
   private handlePointerMove = (e: PointerEvent): void => {
@@ -1263,22 +1589,29 @@ export class CozySceneManager {
     if (now - this.lastRaycastMs < 40) return;
     this.lastRaycastMs = now;
 
-    const hitId = this.raycastAt(e.clientX, e.clientY);
-    if (hitId !== this.hoveredObjectId) {
-      this.hoveredObjectId = hitId;
-      const clickable =
-        hitId !== null && (this.activeTargetIds.size === 0 || this.activeTargetIds.has(hitId));
-      this.renderer.domElement.style.cursor = clickable ? 'pointer' : 'default';
+    const { objectId, easterEggId } = this.raycastHit(e.clientX, e.clientY);
+    const clickable =
+      easterEggId !== null ||
+      (objectId !== null &&
+        (this.activeTargetIds.size === 0 || this.activeTargetIds.has(objectId)));
+    this.renderer.domElement.style.cursor = clickable ? 'pointer' : 'default';
+
+    if (objectId !== this.hoveredObjectId) {
+      this.hoveredObjectId = objectId;
       this.updateHighlights();
-      this.callbacks.onObjectHover?.(hitId);
+      this.callbacks.onObjectHover?.(objectId);
     }
   };
 
   private handlePointerDown = (e: PointerEvent): void => {
-    const hitId = this.raycastAt(e.clientX, e.clientY);
-    if (hitId) {
-      this.triggerMonigoteHop(hitId);
-      this.callbacks.onObjectClick?.(hitId);
+    const { objectId, easterEggId } = this.raycastHit(e.clientX, e.clientY);
+    if (objectId) {
+      this.triggerMonigoteHop(objectId);
+      this.callbacks.onObjectClick?.(objectId);
+      return;
+    }
+    if (easterEggId) {
+      this.triggerEasterEgg(easterEggId);
     }
   };
 
@@ -1391,6 +1724,41 @@ export class CozySceneManager {
       if (anims) {
         for (const m of anims) {
           m.update(animDt, this.elapsedSec);
+        }
+      }
+    }
+
+    // 2b. Update playful toys, 3D confetti, gliding paper airplane & easter egg props
+    const activeToys = this.scenePlayfulToys.get(this.currentSceneId);
+    if (activeToys) {
+      for (const toy of activeToys) {
+        toy.update(animDt, this.elapsedSec);
+      }
+    }
+    this.confettiBurst.update(animDt);
+    this.paperAirplane.update(animDt, this.elapsedSec);
+    if (this.currentSceneId === 'galeria_personas') {
+      this.windowVisitor?.update(animDt, this.elapsedSec);
+      this.dancingBooks?.update(animDt);
+    }
+
+    // Disco party lamp color cycling for ~2s when easter_lamp is clicked!
+    if (this.discoTimer > 0 && this.lampLight) {
+      this.discoTimer = Math.max(0, this.discoTimer - animDt);
+      if (this.discoTimer > 0) {
+        const hue = (this.elapsedSec * 1.9) % 1;
+        this.lampLight.color.setHSL(hue, 0.95, 0.6);
+        this.lampLight.intensity = 3.2;
+        for (const mat of this.discoLampMeshes) {
+          mat.emissive.setHSL(hue, 0.95, 0.55);
+          mat.emissiveIntensity = 1.4;
+        }
+      } else {
+        this.lampLight.color.setHex(0xffc978);
+        this.lampLight.intensity = 1.75;
+        for (const mat of this.discoLampMeshes) {
+          mat.emissive.setHex(0xffe0a8);
+          mat.emissiveIntensity = mat.color.getHex() === 0xfff5db ? 0.95 : 0;
         }
       }
     }

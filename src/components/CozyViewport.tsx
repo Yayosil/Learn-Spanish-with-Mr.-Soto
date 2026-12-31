@@ -5,6 +5,7 @@ import {
   CozySceneManager,
   type ActivityStageConfig,
   type CameraFocus,
+  type EasterEggId,
   type ProjectedAnchor,
   type ProjectedPoint,
 } from '../three/CozySceneManager';
@@ -20,6 +21,7 @@ interface CozyViewportProps {
   selectedObjectId: string | null;
   taggedObjectMap: Record<string, string>;
   onObjectClick?: (objectId: string) => void;
+  onEasterEggTrigger?: (eggId: EasterEggId, variant?: 'dino' | 'ufo') => void;
   onCanvasInteract?: () => void;
   onProfesorAnchorChange?: (anchor: ProjectedPoint) => void;
   interactivePinsVisible?: boolean;
@@ -36,6 +38,7 @@ export function CozyViewport({
   selectedObjectId,
   taggedObjectMap,
   onObjectClick,
+  onEasterEggTrigger,
   onCanvasInteract,
   onProfesorAnchorChange,
   interactivePinsVisible = false,
@@ -44,6 +47,8 @@ export function CozyViewport({
   const managerRef = useRef<CozySceneManager | null>(null);
   const onClickRef = useRef(onObjectClick);
   onClickRef.current = onObjectClick;
+  const onEasterEggRef = useRef(onEasterEggTrigger);
+  onEasterEggRef.current = onEasterEggTrigger;
   const onInteractRef = useRef(onCanvasInteract);
   onInteractRef.current = onCanvasInteract;
   const onProfAnchorRef = useRef(onProfesorAnchorChange);
@@ -63,6 +68,10 @@ export function CozyViewport({
       onObjectClick: (objectId) => {
         onInteractRef.current?.();
         onClickRef.current?.(objectId);
+      },
+      onEasterEggTrigger: (eggId, variant) => {
+        onInteractRef.current?.();
+        onEasterEggRef.current?.(eggId, variant);
       },
       onAnchorsUpdate: (nextAnchors) => {
         setAnchors(nextAnchors);

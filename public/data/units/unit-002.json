@@ -1,0 +1,747 @@
+{
+  "id": 2,
+  "code": "U2",
+  "titleEs": "El libro, la silla",
+  "subtitleEs": "Cosas locas, piratas y animales fantásticos",
+  "subtitleEn": "Wacky objects, pirates & fantastic animals",
+  "primarySceneId": "aula_objetos",
+  "accentColor": "#5c8a66",
+  "theorySlides": [
+    {
+      "id": "u2-t1",
+      "titleEs": "Tesoros masculinos y femeninos",
+      "titleEn": "Masculine & feminine treasures",
+      "spokenEs": "¡Bienvenidos a la guarida del tesoro! En general, las cosas terminadas en o son masculinas, como el libro de hechizos y el teléfono galáctico. Y las terminadas en a son femeninas, como la silla mágica y la ventana secreta.",
+      "sceneId": "aula_objetos",
+      "bullets": [
+        {
+          "es": "Terminados en -o → generalmente masculinos: el libro de hechizos, el teléfono espacial, el sofá del T-Rex.",
+          "en": "Ending in -o → usually masculine: spell book, space phone, T-Rex sofa.",
+          "examples": [
+            "el libro",
+            "el teléfono",
+            "el reloj"
+          ]
+        },
+        {
+          "es": "Terminados en -a → generalmente femeninos: la silla voladora, la mesa secreta, la lámpara disco.",
+          "en": "Ending in -a → usually feminine: flying chair, secret table, disco lamp.",
+          "examples": [
+            "la silla",
+            "la mesa",
+            "la ventana"
+          ]
+        },
+        {
+          "es": "Terminados en -ción, -sión, -dad, -tad → ¡SIEMPRE femeninos!: la canción del pirata, la ciudad perdida, la televisión.",
+          "en": "Ending in -ción, -sión, -dad, -tad → ALWAYS feminine!",
+          "examples": [
+            "la canción",
+            "la ciudad",
+            "la televisión"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u2-t2",
+      "titleEs": "¡Trampas de piratas y alienígenas!",
+      "titleEn": "Pirate & alien gender traps!",
+      "spokenEs": "¡Cuidado con las trampas que escondieron los piratas! Aunque terminen en o, son femeninas: la mano, la foto, la moto espacial y la radio. Y aunque terminen en a, son masculinos: el mapa del tesoro, el día, el idioma, el problema del robot y el sofá gigante.",
+      "sceneId": "aula_objetos",
+      "bullets": [
+        {
+          "es": "Femeninos en -o (¡trampa!): la mano del mago, la foto del alien, la moto espacial, la radio secreta.",
+          "en": "Feminine ending in -o (trap!): hand, photo, space motorbike, radio.",
+          "examples": [
+            "la mano",
+            "la foto",
+            "la moto",
+            "la radio"
+          ]
+        },
+        {
+          "es": "Masculinos en -a (¡trampa!): el mapa del tesoro, el día, el idioma, el programa, el problema del robot, el sofá gigante.",
+          "en": "Masculine ending in -a (trap!): treasure map, day, language, program, robot problem, giant sofa.",
+          "examples": [
+            "el mapa",
+            "el día",
+            "el idioma",
+            "el problema",
+            "el sofá"
+          ]
+        }
+      ],
+      "attentionEs": "¡ATENCIÓN! Memoriza estas trampas: la mano, la foto, la moto, la radio; y el día, el idioma, el mapa, el programa, el problema, el sofá.",
+      "attentionEn": "ATTENTION! Memorize these traps: la mano/foto/moto/radio; el día/idioma/mapa/programa/problema/sofá."
+    },
+    {
+      "id": "u2-t3",
+      "titleEs": "Animales ninja y mascotas de género fijo",
+      "titleEn": "Ninja animals & fixed-gender pets",
+      "spokenEs": "¡Ahora toca el zoológico loco! Algunos animales cambian de género como el perro y la perra, o el gallo y la gallina astronautas. Pero otros tienen género fijo: siempre la jirafa con bufanda, la serpiente bailarina, el cocodrilo y el pingüino ninja.",
+      "sceneId": "aula_objetos",
+      "bullets": [
+        {
+          "es": "Animales con pareja: el perro / la perra, el gato / la gata, el león / la leona, el gallo / la gallina, el caballo / la yegua.",
+          "en": "Animals with pairs: dog, cat, lion, rooster/hen, horse/mare.",
+          "examples": [
+            "el león / la leona",
+            "el gallo / la gallina"
+          ]
+        },
+        {
+          "es": "Animales de género fijo: el cocodrilo, el pingüino, el elefante; la jirafa, la serpiente, la mariposa, la tortuga.",
+          "en": "Fixed-gender animals: crocodile, penguin, elephant; giraffe, snake, butterfly, turtle.",
+          "examples": [
+            "el pingüino",
+            "la jirafa",
+            "la serpiente"
+          ]
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "u2-e1",
+      "unitId": 2,
+      "block": "practice",
+      "mechanic": "scene_click_tag",
+      "sceneId": "aula_objetos",
+      "promptEs": "¡Un duende travieso mezcló las etiquetas del aula! Toca el libro de hechizos, la silla voladora, el teléfono galáctico y la ventana y elige \"el\" o \"la\".",
+      "promptEn": "A cheeky goblin mixed up the classroom labels! Tap spell book, flying chair, space phone, and window, and pick \"el\" or \"la\".",
+      "explanationEs": "El libro y el teléfono terminan en -o (masculino); la silla y la ventana terminan en -a (femenino).",
+      "explanationEn": "El libro and el teléfono end in -o (masculine); la silla and la ventana end in -a (feminine).",
+      "tags": [
+        "el",
+        "la"
+      ],
+      "targets": [
+        {
+          "objectId": "libro",
+          "labelEs": "libro",
+          "labelEn": "spell book",
+          "correctTag": "el"
+        },
+        {
+          "objectId": "silla",
+          "labelEs": "silla",
+          "labelEn": "flying chair",
+          "correctTag": "la"
+        },
+        {
+          "objectId": "telefono",
+          "labelEs": "teléfono",
+          "labelEn": "space phone",
+          "correctTag": "el"
+        },
+        {
+          "objectId": "ventana",
+          "labelEs": "ventana",
+          "labelEn": "window",
+          "correctTag": "la"
+        }
+      ]
+    },
+    {
+      "id": "u2-e2",
+      "unitId": 2,
+      "block": "practice",
+      "mechanic": "tray_sort",
+      "sceneId": "aula_objetos",
+      "promptEs": "¡El robot torpe soltó su mochila! Clasifica estos objetos y palabras en -ción/-dad en \"el\" o \"la\".",
+      "promptEn": "The clumsy robot dropped his backpack! Sort these objects and -ción/-dad words into \"el\" or \"la\".",
+      "explanationEs": "Las palabras terminadas en -ción, -sión y -dad (canción, televisión, ciudad) son SIEMPRE femeninas.",
+      "explanationEn": "Words ending in -ción, -sión, and -dad (canción, televisión, ciudad) are ALWAYS feminine.",
+      "trays": [
+        {
+          "id": "el",
+          "labelEs": "Masculino (el)",
+          "labelEn": "Masculine (el)"
+        },
+        {
+          "id": "la",
+          "labelEs": "Femenino (la)",
+          "labelEn": "Feminine (la)"
+        }
+      ],
+      "items": [
+        {
+          "id": "a1",
+          "textEs": "canción (de piratas)",
+          "hintEn": "pirate song",
+          "correctTrayId": "la"
+        },
+        {
+          "id": "a2",
+          "textEs": "reloj (láser)",
+          "hintEn": "laser clock",
+          "correctTrayId": "el"
+        },
+        {
+          "id": "a3",
+          "textEs": "ciudad (de dragones)",
+          "hintEn": "dragon city",
+          "correctTrayId": "la"
+        },
+        {
+          "id": "a4",
+          "textEs": "televisión (alien)",
+          "hintEn": "alien TV",
+          "correctTrayId": "la"
+        },
+        {
+          "id": "a5",
+          "textEs": "cuaderno (secreto)",
+          "hintEn": "secret notebook",
+          "correctTrayId": "el"
+        },
+        {
+          "id": "a6",
+          "textEs": "libertad",
+          "hintEn": "freedom",
+          "correctTrayId": "la"
+        }
+      ]
+    },
+    {
+      "id": "u2-e3",
+      "unitId": 2,
+      "block": "practice",
+      "mechanic": "scene_click_tag",
+      "sceneId": "aula_objetos",
+      "promptEs": "¡Explora el resto del laboratorio secreto! Toca la mesa, el reloj y la lámpara y colócales \"el\" o \"la\".",
+      "promptEn": "Explore the rest of the secret lab! Tap table, clock, and lamp and tag them \"el\" or \"la\".",
+      "explanationEs": "La mesa y la lámpara son femeninos (-a); el reloj es masculino.",
+      "explanationEn": "La mesa and la lámpara are feminine (-a); el reloj is masculine.",
+      "tags": [
+        "el",
+        "la"
+      ],
+      "targets": [
+        {
+          "objectId": "mesa",
+          "labelEs": "mesa",
+          "labelEn": "table",
+          "correctTag": "la"
+        },
+        {
+          "objectId": "reloj",
+          "labelEs": "reloj",
+          "labelEn": "clock",
+          "correctTag": "el"
+        },
+        {
+          "objectId": "lampara",
+          "labelEs": "lámpara",
+          "labelEn": "lamp",
+          "correctTag": "la"
+        }
+      ]
+    },
+    {
+      "id": "u2-e4",
+      "unitId": 2,
+      "block": "practice",
+      "mechanic": "word_transform",
+      "sceneId": "aula_objetos",
+      "promptEs": "El león superheroico tiene una compañera muy feroz. ¿Cómo se dice el femenino de \"el león\"?",
+      "promptEn": "The superhero lion has a fierce partner. What is the feminine of \"el león\"?",
+      "explanationEs": "León termina en consonante -ón: añade -a y pierde la tilde → la leona.",
+      "explanationEn": "León ends in -ón: add -a and drop the accent → la leona.",
+      "sourceLabelEs": "Animal masculino",
+      "sourceLabelEn": "Masculine animal",
+      "sourceWord": "el león",
+      "targetDirectionEs": "Femenino (sin artículo)",
+      "targetDirectionEn": "Feminine (no article)",
+      "acceptedAnswers": [
+        "leona",
+        "la leona"
+      ],
+      "tileHints": [
+        "le",
+        "ona",
+        "óna",
+        "a"
+      ]
+    },
+    {
+      "id": "u2-e5",
+      "unitId": 2,
+      "block": "practice",
+      "mechanic": "diorama_count",
+      "sceneId": "aula_objetos",
+      "promptEs": "¡Mira la vitrina de animales y los dinosaurios de la derecha! Elige el artículo correcto para la jirafa con bufanda y el pingüino ninja.",
+      "promptEn": "Look at the animal showcase and toys on the right! Pick the right article for the giraffe with a scarf and the ninja penguin.",
+      "contextEs": "En la vitrina están la jirafa con bufanda, el cocodrilo y arriba el pingüino con corona.",
+      "contextEn": "In the showcase are the scarf-wearing giraffe, the crocodile, and on top the crowned penguin.",
+      "focusObjectIds": [
+        "vitrina_animales"
+      ],
+      "explanationEs": "\"Jirafa\" es siempre femenina (la jirafa) y \"pingüino\" es masculino (el pingüino).",
+      "explanationEn": "\"Jirafa\" is always feminine (la jirafa) and \"pingüino\" is masculine (el pingüino).",
+      "slots": [
+        {
+          "labelEs": "Animal de cuello larguísimo",
+          "labelEn": "Super long-necked animal",
+          "options": [
+            "el jirafa",
+            "la jirafa"
+          ],
+          "correctOption": "la jirafa"
+        },
+        {
+          "labelEs": "Ave ninja con corona",
+          "labelEn": "Crowned ninja bird",
+          "options": [
+            "el pingüino",
+            "la pingüino"
+          ],
+          "correctOption": "el pingüino"
+        }
+      ]
+    },
+    {
+      "id": "u2-e6",
+      "unitId": 2,
+      "block": "practice",
+      "mechanic": "word_transform",
+      "sceneId": "aula_objetos",
+      "promptEs": "El gallo astronauta y su compañera viajan a la Luna. ¿Cómo se dice el femenino de \"el gallo\"?",
+      "promptEn": "The astronaut rooster and his partner fly to the Moon. What is the feminine of \"el gallo\"?",
+      "explanationEs": "El femenino irregular de el gallo es la gallina.",
+      "explanationEn": "The irregular feminine of el gallo is la gallina.",
+      "sourceLabelEs": "Animal masculino",
+      "sourceLabelEn": "Masculine animal",
+      "sourceWord": "el gallo",
+      "targetDirectionEs": "Femenino (sin artículo)",
+      "targetDirectionEn": "Feminine (no article)",
+      "acceptedAnswers": [
+        "gallina",
+        "la gallina"
+      ],
+      "tileHints": [
+        "gall",
+        "ina",
+        "a",
+        "ona"
+      ]
+    },
+    {
+      "id": "u2-e7",
+      "unitId": 2,
+      "block": "practice",
+      "mechanic": "spot_the_error",
+      "sceneId": "aula_objetos",
+      "promptEs": "¡Un alienígena tradujo mal esta frase del zoológico! Toca el artículo incorrecto y corrígelo.",
+      "promptEn": "An alien mistranslated this zoo sentence! Tap the wrong article and fix it.",
+      "explanationEs": "\"Serpiente\" es siempre femenina: se dice \"la serpiente bailarina\".",
+      "explanationEn": "\"Serpiente\" is always feminine: \"la serpiente bailarina\".",
+      "tokens": [
+        "En",
+        "la",
+        "selva",
+        "vimos",
+        "el",
+        "serpiente",
+        "bailarina."
+      ],
+      "errorIndex": 4,
+      "correctionOptions": [
+        "la",
+        "los",
+        "un"
+      ],
+      "correctReplacement": "la"
+    },
+    {
+      "id": "u2-e8",
+      "unitId": 2,
+      "block": "practice",
+      "mechanic": "roleplay_dialogue",
+      "sceneId": "aula_objetos",
+      "promptEs": "Completa la charla entre el Prof. Eduardo Soto y la exploradora sobre el caballo volador y el gato ninja.",
+      "promptEn": "Complete the chat between Prof. Eduardo Soto and the explorer about the flying horse and ninja cat.",
+      "explanationEs": "Femenino de gato → gata; femenino irregular de caballo → yegua.",
+      "explanationEn": "Feminine of gato → gata; irregular feminine of caballo → yegua.",
+      "lines": [
+        {
+          "speaker": "profesor",
+          "speakerName": "Prof. Eduardo Soto",
+          "textEs": "¿Tu mascota ninja es un gato o una {0}?",
+          "textEn": "Is your ninja pet a male cat or a {0}?"
+        },
+        {
+          "speaker": "estudiante",
+          "speakerName": "Mia",
+          "textEs": "¡Es una gata súper lista! Y también montamos una {1} voladora.",
+          "textEn": "She is a super smart female cat! And we also ride a flying {1}."
+        }
+      ],
+      "blanks": [
+        {
+          "id": "b1",
+          "options": [
+            "gata",
+            "gate",
+            "gatina"
+          ],
+          "correctOption": "gata"
+        },
+        {
+          "id": "b2",
+          "options": [
+            "yegua",
+            "caballa",
+            "caballesa"
+          ],
+          "correctOption": "yegua"
+        }
+      ]
+    },
+    {
+      "id": "u2-e9",
+      "unitId": 2,
+      "block": "practice",
+      "mechanic": "tray_sort",
+      "sceneId": "aula_objetos",
+      "promptEs": "¡Rescata a los animales de la nave espacial! Sepáralos según su artículo fijo (\"el\" o \"la\").",
+      "promptEn": "Rescue the animals from the spaceship! Sort them by their fixed article (\"el\" or \"la\").",
+      "explanationEs": "Masculinos: el cocodrilo, el pingüino, el elefante. Femeninos: la jirafa, la mariposa, la tortuga.",
+      "explanationEn": "Masculine: cocodrilo, pingüino, elefante. Feminine: jirafa, mariposa, tortuga.",
+      "trays": [
+        {
+          "id": "el",
+          "labelEs": "Siempre EL",
+          "labelEn": "Always EL"
+        },
+        {
+          "id": "la",
+          "labelEs": "Siempre LA",
+          "labelEn": "Always LA"
+        }
+      ],
+      "items": [
+        {
+          "id": "an1",
+          "textEs": "cocodrilo (pirata)",
+          "hintEn": "pirate croc",
+          "correctTrayId": "el"
+        },
+        {
+          "id": "an2",
+          "textEs": "mariposa (láser)",
+          "hintEn": "laser butterfly",
+          "correctTrayId": "la"
+        },
+        {
+          "id": "an3",
+          "textEs": "pingüino (ninja)",
+          "hintEn": "ninja penguin",
+          "correctTrayId": "el"
+        },
+        {
+          "id": "an4",
+          "textEs": "tortuga (cohete)",
+          "hintEn": "rocket turtle",
+          "correctTrayId": "la"
+        },
+        {
+          "id": "an5",
+          "textEs": "elefante (mago)",
+          "hintEn": "wizard elephant",
+          "correctTrayId": "el"
+        },
+        {
+          "id": "an6",
+          "textEs": "jirafa (con bufanda)",
+          "hintEn": "scarf giraffe",
+          "correctTrayId": "la"
+        }
+      ]
+    },
+    {
+      "id": "u2-e10",
+      "unitId": 2,
+      "block": "exceptions",
+      "mechanic": "scene_click_tag",
+      "sceneId": "aula_objetos",
+      "promptEs": "¡Trampa pirata en la pared! Toca el mapa del tesoro y la foto del alienígena, y elige su artículo trampa (\"el\" o \"la\").",
+      "promptEn": "Pirate wall trap! Tap the treasure map and the alien photo, and pick their tricky article (\"el\" or \"la\").",
+      "attentionEs": "¡ATENCIÓN! \"Mapa\" termina en -a pero es masculino (el mapa del tesoro). \"Foto\" termina en -o pero es femenina (la foto).",
+      "attentionEn": "ATTENTION! \"Mapa\" ends in -a but is masculine (el mapa). \"Foto\" ends in -o but is feminine (la foto).",
+      "explanationEs": "Se dice \"el mapa\" (masculino) y \"la foto\" (abreviatura de la fotografía, femenino).",
+      "explanationEn": "It is \"el mapa\" (masculine) and \"la foto\" (short for fotografía, feminine).",
+      "tags": [
+        "el",
+        "la"
+      ],
+      "targets": [
+        {
+          "objectId": "mapa",
+          "labelEs": "mapa del tesoro",
+          "labelEn": "treasure map",
+          "correctTag": "el"
+        },
+        {
+          "objectId": "foto",
+          "labelEs": "foto del alien",
+          "labelEn": "alien photo",
+          "correctTag": "la"
+        }
+      ]
+    },
+    {
+      "id": "u2-e11",
+      "unitId": 2,
+      "block": "exceptions",
+      "mechanic": "tray_sort",
+      "sceneId": "aula_objetos",
+      "promptEs": "¡Desactiva las bombas de trampa del robot! Clasifica estas palabras rebeldes en \"el\" o \"la\".",
+      "promptEn": "Defuse the robot’s trap words! Sort these rebel nouns into \"el\" or \"la\".",
+      "attentionEs": "¡ATENCIÓN! Recuerda: la mano, la moto espacial, la radio; el problema del robot, el sofá gigante del T-Rex, el día.",
+      "attentionEn": "ATTENTION! Remember: la mano/moto/radio; el problema/sofá/día.",
+      "explanationEs": "Masculinos en -a: el día, el problema, el sofá. Femeninos en -o: la mano, la moto, la radio.",
+      "explanationEn": "Masculine in -a: el día, el problema, el sofá. Feminine in -o: la mano, la moto, la radio.",
+      "trays": [
+        {
+          "id": "el",
+          "labelEs": "EL (masculino en -a)",
+          "labelEn": "EL (masc. in -a)"
+        },
+        {
+          "id": "la",
+          "labelEs": "LA (femenino en -o)",
+          "labelEn": "LA (fem. in -o)"
+        }
+      ],
+      "items": [
+        {
+          "id": "t1",
+          "textEs": "sofá (gigante del T-Rex)",
+          "hintEn": "giant T-Rex sofa",
+          "correctTrayId": "el"
+        },
+        {
+          "id": "t2",
+          "textEs": "moto (espacial del alien)",
+          "hintEn": "space motorbike",
+          "correctTrayId": "la"
+        },
+        {
+          "id": "t3",
+          "textEs": "problema (del robot)",
+          "hintEn": "robot problem",
+          "correctTrayId": "el"
+        },
+        {
+          "id": "t4",
+          "textEs": "mano (del mago)",
+          "hintEn": "wizard hand",
+          "correctTrayId": "la"
+        },
+        {
+          "id": "t5",
+          "textEs": "día (de dinosaurios)",
+          "hintEn": "dinosaur day",
+          "correctTrayId": "el"
+        },
+        {
+          "id": "t6",
+          "textEs": "radio (del pirata)",
+          "hintEn": "pirate radio",
+          "correctTrayId": "la"
+        }
+      ]
+    },
+    {
+      "id": "u2-e12",
+      "unitId": 2,
+      "block": "exceptions",
+      "mechanic": "spot_the_error",
+      "sceneId": "aula_objetos",
+      "promptEs": "¡El T-Rex se sentó en una trampa gramatical! Encuentra y corrige el error en la frase.",
+      "promptEn": "The T-Rex sat on a grammar trap! Spot and fix the error in this sentence.",
+      "attentionEs": "¡ATENCIÓN! Idioma, programa y sofá son siempre masculinos.",
+      "attentionEn": "ATTENTION! Idioma, programa, and sofá are always masculine.",
+      "explanationEs": "\"Idioma\" termina en -a pero es masculino: se dice \"el idioma secreto de los dragones\".",
+      "explanationEn": "\"Idioma\" ends in -a but is masculine: \"el idioma\".",
+      "tokens": [
+        "El",
+        "dragón",
+        "habla",
+        "la",
+        "idioma",
+        "secreto",
+        "del",
+        "espacio."
+      ],
+      "errorIndex": 3,
+      "correctionOptions": [
+        "el",
+        "las",
+        "una"
+      ],
+      "correctReplacement": "el"
+    },
+    {
+      "id": "u2-e13",
+      "unitId": 2,
+      "block": "final",
+      "isFinalTest": true,
+      "mechanic": "spot_the_error",
+      "sceneId": "aula_objetos",
+      "promptEs": "Prueba final 1 de 4: encuentra y corrige el error en esta aventura en moto espacial.",
+      "promptEn": "Final test 1 of 4: spot and fix the error in this space motorbike adventure.",
+      "explanationEs": "\"Moto\" (motocicleta) es femenina: se dice \"la moto espacial del alien\".",
+      "explanationEn": "\"Moto\" is feminine: \"la moto espacial\".",
+      "tokens": [
+        "El",
+        "alien",
+        "arrancó",
+        "el",
+        "moto",
+        "espacial",
+        "y",
+        "despegó."
+      ],
+      "errorIndex": 3,
+      "correctionOptions": [
+        "la",
+        "los",
+        "un"
+      ],
+      "correctReplacement": "la"
+    },
+    {
+      "id": "u2-e14",
+      "unitId": 2,
+      "block": "final",
+      "isFinalTest": true,
+      "mechanic": "roleplay_dialogue",
+      "sceneId": "aula_objetos",
+      "promptEs": "Prueba final 2 de 4: completa el diálogo de la búsqueda del tesoro sin pistas.",
+      "promptEn": "Final test 2 of 4: complete the treasure hunt dialogue with no hints.",
+      "explanationEs": "Se dice \"el mapa\" (masculino) y \"la mano\" (femenino).",
+      "explanationEn": "It is \"el mapa\" (masculine) and \"la mano\" (feminine).",
+      "lines": [
+        {
+          "speaker": "profesor",
+          "speakerName": "Prof. Eduardo Soto",
+          "textEs": "¡Pirata! ¿Dónde guardaste {0} mapa del tesoro?",
+          "textEn": "Pirate! Where did you hide {0} treasure map?"
+        },
+        {
+          "speaker": "estudiante",
+          "speakerName": "Capitán Rex",
+          "textEs": "¡Tranquilo, profe! Lo tengo aquí en {1} mano izquierda.",
+          "textEn": "Relax, teacher! I have it right here in {1} left hand."
+        }
+      ],
+      "blanks": [
+        {
+          "id": "b1",
+          "options": [
+            "el",
+            "la",
+            "las"
+          ],
+          "correctOption": "el"
+        },
+        {
+          "id": "b2",
+          "options": [
+            "la",
+            "el",
+            "los"
+          ],
+          "correctOption": "la"
+        }
+      ]
+    },
+    {
+      "id": "u2-e15",
+      "unitId": 2,
+      "block": "final",
+      "isFinalTest": true,
+      "mechanic": "tray_sort",
+      "sceneId": "aula_objetos",
+      "promptEs": "Prueba final 3 de 4: clasifica estas palabras en \"el\" o \"la\" sin pistas.",
+      "promptEn": "Final test 3 of 4: sort these words into \"el\" or \"la\" with no hints.",
+      "explanationEs": "Masculinos: el programa, el sofá, el problema. Femeninos: la foto, la canción, la radio.",
+      "explanationEn": "Masculine: programa, sofá, problema. Feminine: foto, canción, radio.",
+      "trays": [
+        {
+          "id": "el",
+          "labelEs": "EL",
+          "labelEn": "EL"
+        },
+        {
+          "id": "la",
+          "labelEs": "LA",
+          "labelEn": "LA"
+        }
+      ],
+      "items": [
+        {
+          "id": "f1",
+          "textEs": "programa (de robots)",
+          "correctTrayId": "el"
+        },
+        {
+          "id": "f2",
+          "textEs": "foto (de un dragón)",
+          "correctTrayId": "la"
+        },
+        {
+          "id": "f3",
+          "textEs": "sofá (del T-Rex)",
+          "correctTrayId": "el"
+        },
+        {
+          "id": "f4",
+          "textEs": "canción (espacial)",
+          "correctTrayId": "la"
+        },
+        {
+          "id": "f5",
+          "textEs": "problema (mágico)",
+          "correctTrayId": "el"
+        },
+        {
+          "id": "f6",
+          "textEs": "radio (de la nave)",
+          "correctTrayId": "la"
+        }
+      ]
+    },
+    {
+      "id": "u2-e16",
+      "unitId": 2,
+      "block": "final",
+      "isFinalTest": true,
+      "mechanic": "word_transform",
+      "sceneId": "aula_objetos",
+      "promptEs": "Prueba final 4 de 4: escribe el femenino de \"el tigre\" (¡nuestro tigre con capa!).",
+      "promptEn": "Final test 4 of 4: write the feminine of \"el tigre\" (our caped tiger!).",
+      "explanationEs": "El femenino irregular de el tigre es la tigresa.",
+      "explanationEn": "The irregular feminine of el tigre is la tigresa.",
+      "sourceLabelEs": "Animal masculino",
+      "sourceLabelEn": "Masculine animal",
+      "sourceWord": "el tigre",
+      "targetDirectionEs": "Femenino (sin artículo)",
+      "targetDirectionEn": "Feminine (no article)",
+      "acceptedAnswers": [
+        "tigresa",
+        "la tigresa"
+      ],
+      "tileHints": [
+        "tigr",
+        "esa",
+        "a",
+        "ina"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,683 @@
+{
+  "id": 3,
+  "code": "U3",
+  "titleEs": "Un libro, dos libros",
+  "subtitleEs": "Singular y plural: peces ninja y paraguas voladores",
+  "subtitleEn": "Singular & plural: ninja fish & flying umbrellas",
+  "primarySceneId": "mesa_inventario",
+  "accentColor": "#3d7282",
+  "theorySlides": [
+    {
+      "id": "u3-t1",
+      "titleEs": "Clonando cosas: +s, +es y -z → -ces",
+      "titleEn": "Cloning stuff: +s, +es, and -z → -ces",
+      "spokenEs": "¡Encendamos la máquina clonadora del robot! Si una palabra termina en vocal, añade ese: un libro mágico, tres libros mágicos. Si termina en consonante, añade e ese: un león, dos leones. Y si termina en zeta, la zeta se disfraza de c e ese: un pez ninja, tres peces ninja.",
+      "sceneId": "mesa_inventario",
+      "bullets": [
+        {
+          "es": "Vocal → +s: el libro → los libros, la botella de poción → las botellas, la silla → las sillas.",
+          "en": "Vowel → +s: book/books, potion bottle/bottles, chair/chairs.",
+          "examples": [
+            "un libro → tres libros",
+            "una botella → dos botellas"
+          ]
+        },
+        {
+          "es": "Consonante → +es: el reloj láser → los relojes, la flor mágica → las flores, el robot → los robots (extranjerismos añaden -s).",
+          "en": "Consonant → +es: laser clock/clocks, magic flower/flowers.",
+          "examples": [
+            "una flor → cuatro flores",
+            "el reloj → los relojes"
+          ]
+        },
+        {
+          "es": "Terminados en -z → cambian a -ces: un pez ninja → tres peces ninja, el lápiz → los lápices, la actriz → las actrices.",
+          "en": "Ending in -z → change to -ces: ninja fish, pencils, actresses.",
+          "examples": [
+            "pez → peces",
+            "lápiz → lápices",
+            "actriz → actrices"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u3-t2",
+      "titleEs": "Palabras con escudo: invariables y tildes que saltan",
+      "titleEn": "Shielded words: invariables & jumping accents",
+      "spokenEs": "¡Atención a los superpoderes! Las palabras terminadas en ese en sílaba átona NO cambian: el paraguas volador y los paraguas voladores, el lunes de tacos espaciales y los lunes. Además, habitación, televisión y autobús pierden la tilde al pasar al plural.",
+      "sceneId": "mesa_inventario",
+      "bullets": [
+        {
+          "es": "Invariables en -s: el / los paraguas voladores, el / los lunes de tacos, el / los jueves, el / los cumpleaños.",
+          "en": "Invariable in -s: flying umbrellas, taco Mondays, Thursdays, birthdays.",
+          "examples": [
+            "el paraguas → los paraguas",
+            "el lunes → los lunes"
+          ]
+        },
+        {
+          "es": "Pierden la tilde al añadir -es: habitación → habitaciones, televisión → televisiones, autobús → autobuses, león → leones.",
+          "en": "Drop accent when adding -es: rooms, TVs, buses, lions.",
+          "examples": [
+            "habitación → habitaciones",
+            "autobús → autobuses"
+          ]
+        }
+      ],
+      "attentionEs": "¡ATENCIÓN! En plural, \"habitaciones\", \"televisiones\", \"autobuses\" y \"leones\" NO llevan tilde. Y \"paraguas\" y \"lunes\" no cambian.",
+      "attentionEn": "ATTENTION! In plural, habitaciones, televisiones, autobuses, and leones drop the accent. Paraguas and lunes never change."
+    },
+    {
+      "id": "u3-t3",
+      "titleEs": "Siempre en plural y plural inclusivo de dragones",
+      "titleEn": "Always-plural items & inclusive dragon plural",
+      "spokenEs": "¡Dos secretos finales! Objetos con dos partes van casi siempre en plural: unas gafas láser, unas tijeras mágicas y unos pantalones. Y cuando mezclas masculino y femenino, usamos el plural inclusivo: un hermano dragón y dos hermanas dragonas son tres hermanos.",
+      "sceneId": "mesa_inventario",
+      "bullets": [
+        {
+          "es": "Siempre en plural (dos partes): unas gafas láser, unas tijeras, unos pantalones.",
+          "en": "Always plural (two parts): laser glasses, scissors, pants.",
+          "examples": [
+            "unas gafas",
+            "unas tijeras",
+            "unos pantalones"
+          ]
+        },
+        {
+          "es": "Plural inclusivo (mixto): 1 hermano dragón + 2 hermanas dragonas = 3 hermanos; el rey + la reina = los reyes.",
+          "en": "Inclusive mixed plural: 1 brother + 2 sisters = 3 hermanos; king + queen = los reyes.",
+          "examples": [
+            "el padre + la madre = los padres",
+            "el rey + la reina = los reyes"
+          ]
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "u3-e1",
+      "unitId": 3,
+      "block": "practice",
+      "mechanic": "scene_click_tag",
+      "sceneId": "mesa_inventario",
+      "promptEs": "¡Inspecciona la mesa del robot clonador! Toca la lámpara, las botellas de poción, los libros de hechizos y los lápices mágicos, y marca \"singular\" o \"plural\".",
+      "promptEn": "Inspect the cloning robot’s table! Tap lamp, potion bottles, spell books, and magic pencils, and tag \"singular\" or \"plural\".",
+      "explanationEs": "1 lámpara es singular; 2 botellas, 3 libros y 4 lápices son plurales.",
+      "explanationEn": "1 lamp is singular; 2 bottles, 3 books, and 4 pencils are plural.",
+      "tags": [
+        "singular",
+        "plural"
+      ],
+      "targets": [
+        {
+          "objectId": "lampara_1",
+          "labelEs": "1 lámpara",
+          "labelEn": "1 lamp",
+          "correctTag": "singular"
+        },
+        {
+          "objectId": "botellas_2",
+          "labelEs": "2 botellas",
+          "labelEn": "2 bottles",
+          "correctTag": "plural"
+        },
+        {
+          "objectId": "libros_3",
+          "labelEs": "3 libros",
+          "labelEn": "3 spell books",
+          "correctTag": "plural"
+        },
+        {
+          "objectId": "lapices_4",
+          "labelEs": "4 lápices",
+          "labelEn": "4 magic pencils",
+          "correctTag": "plural"
+        }
+      ]
+    },
+    {
+      "id": "u3-e2",
+      "unitId": 3,
+      "block": "practice",
+      "mechanic": "word_transform",
+      "sceneId": "mesa_inventario",
+      "promptEs": "¡Un pez ninja se clonó en la pecera! Escribe el plural de \"pez\" (¡recuerda la regla de la -z!).",
+      "promptEn": "A ninja fish cloned itself in the tank! Write the plural of \"pez\" (remember the -z rule!).",
+      "explanationEs": "Las palabras terminadas en -z cambian la z por c y añaden -es: pez → peces (¡tres peces ninja!).",
+      "explanationEn": "Words ending in -z change z to c and add -es: pez → peces.",
+      "sourceLabelEs": "Singular (en -z)",
+      "sourceLabelEn": "Singular (in -z)",
+      "sourceWord": "un pez ninja",
+      "targetDirectionEs": "Plural de \"pez\" (solo sustantivo)",
+      "targetDirectionEn": "Plural of \"pez\" (noun only)",
+      "acceptedAnswers": [
+        "peces",
+        "los peces",
+        "tres peces"
+      ],
+      "tileHints": [
+        "pe",
+        "ces",
+        "zes",
+        "ez"
+      ]
+    },
+    {
+      "id": "u3-e3",
+      "unitId": 3,
+      "block": "practice",
+      "mechanic": "tray_sort",
+      "sceneId": "mesa_inventario",
+      "promptEs": "¡Enciende los tubos de la máquina clonadora! Separa las palabras según formen su plural con +s, +es o -ces.",
+      "promptEn": "Power up the cloning tubes! Sort the words by whether they form plural with +s, +es, or -ces.",
+      "explanationEs": "Vocal → +s (cohete, dragona); consonante → +es (flor, reloj); terminadas en -z → -ces (lápiz, actriz).",
+      "explanationEn": "Vowel → +s (cohete, dragona); consonant → +es (flor, reloj); -z → -ces (lápiz, actriz).",
+      "trays": [
+        {
+          "id": "s",
+          "labelEs": "+ s",
+          "labelEn": "+ s"
+        },
+        {
+          "id": "es",
+          "labelEs": "+ es",
+          "labelEn": "+ es"
+        },
+        {
+          "id": "ces",
+          "labelEs": "-z → -ces",
+          "labelEn": "-z → -ces"
+        }
+      ],
+      "items": [
+        {
+          "id": "p1",
+          "textEs": "cohete",
+          "hintEn": "rocket",
+          "correctTrayId": "s"
+        },
+        {
+          "id": "p2",
+          "textEs": "lápiz",
+          "hintEn": "pencil",
+          "correctTrayId": "ces"
+        },
+        {
+          "id": "p3",
+          "textEs": "flor",
+          "hintEn": "flower",
+          "correctTrayId": "es"
+        },
+        {
+          "id": "p4",
+          "textEs": "actriz",
+          "hintEn": "robot actress",
+          "correctTrayId": "ces"
+        },
+        {
+          "id": "p5",
+          "textEs": "reloj",
+          "hintEn": "clock",
+          "correctTrayId": "es"
+        },
+        {
+          "id": "p6",
+          "textEs": "dragona",
+          "hintEn": "female dragon",
+          "correctTrayId": "s"
+        }
+      ]
+    },
+    {
+      "id": "u3-e4",
+      "unitId": 3,
+      "block": "practice",
+      "mechanic": "word_transform",
+      "sceneId": "mesa_inventario",
+      "promptEs": "¡Dos actrices robots subieron al escenario espacial! Escribe el plural de \"actriz\".",
+      "promptEn": "Two robot actresses stepped onto the space stage! Write the plural of \"actriz\".",
+      "explanationEs": "Actriz termina en -z → cambia a -ces: actrices.",
+      "explanationEn": "Actriz ends in -z → changes to -ces: actrices.",
+      "sourceLabelEs": "Singular (robot)",
+      "sourceLabelEn": "Singular (robot)",
+      "sourceWord": "una actriz",
+      "targetDirectionEs": "Plural (solo sustantivo)",
+      "targetDirectionEn": "Plural (noun only)",
+      "acceptedAnswers": [
+        "actrices",
+        "dos actrices",
+        "las actrices"
+      ],
+      "tileHints": [
+        "actr",
+        "ices",
+        "izes",
+        "iz"
+      ]
+    },
+    {
+      "id": "u3-e5",
+      "unitId": 3,
+      "block": "practice",
+      "mechanic": "diorama_count",
+      "sceneId": "mesa_inventario",
+      "promptEs": "¡Cuenta los objetos sobre la mesa del inventario 3D y elige las frases exactas!",
+      "promptEn": "Count the objects on the 3D inventory table and pick the exact phrases!",
+      "contextEs": "Sobre la mesa hay 4 lápices amarillos mágicos y 2 sillas junto a los bordes.",
+      "contextEn": "On the table there are 4 magic yellow pencils and 2 chairs at the edges.",
+      "focusObjectIds": [
+        "lapices_4",
+        "sillas_2"
+      ],
+      "explanationEs": "Lápiz → lápices (mantiene su tilde) y silla → sillas.",
+      "explanationEn": "Lápiz → lápices (keeps its accent) and silla → sillas.",
+      "slots": [
+        {
+          "labelEs": "Cuatro sobre la mesa",
+          "labelEn": "Four on the table",
+          "options": [
+            "cuatro lápizs",
+            "cuatro lápices",
+            "cuatro lapiz"
+          ],
+          "correctOption": "cuatro lápices"
+        },
+        {
+          "labelEs": "Dos a los lados",
+          "labelEn": "Two on the sides",
+          "options": [
+            "dos sillas",
+            "dos sillaes",
+            "dos silla"
+          ],
+          "correctOption": "dos sillas"
+        }
+      ]
+    },
+    {
+      "id": "u3-e6",
+      "unitId": 3,
+      "block": "practice",
+      "mechanic": "scene_click_tag",
+      "sceneId": "mesa_inventario",
+      "promptEs": "¡El robot espía dejó su equipo en la mesa! Toca las gafas láser, las tijeras y las monedas de oro y elige \"unas\" o \"unos\".",
+      "promptEn": "The spy robot left his gear on the table! Tap laser glasses, scissors, and gold coins and pick \"unas\" or \"unos\".",
+      "explanationEs": "Gafas, tijeras y monedas son palabras femeninas en plural: unas gafas láser, unas tijeras, unas monedas.",
+      "explanationEn": "Gafas, tijeras, and monedas are all feminine plural: unas gafas, unas tijeras, unas monedas.",
+      "tags": [
+        "unas",
+        "unos"
+      ],
+      "targets": [
+        {
+          "objectId": "gafas",
+          "labelEs": "gafas láser",
+          "labelEn": "laser glasses",
+          "correctTag": "unas"
+        },
+        {
+          "objectId": "tijeras",
+          "labelEs": "tijeras",
+          "labelEn": "scissors",
+          "correctTag": "unas"
+        },
+        {
+          "objectId": "monedas",
+          "labelEs": "monedas",
+          "labelEn": "gold coins",
+          "correctTag": "unas"
+        }
+      ]
+    },
+    {
+      "id": "u3-e7",
+      "unitId": 3,
+      "block": "practice",
+      "mechanic": "roleplay_dialogue",
+      "sceneId": "mesa_inventario",
+      "promptEs": "¡Fiesta en la guarida de dragones! Completa el diálogo usando el plural inclusivo.",
+      "promptEn": "Party at the dragon lair! Complete the dialogue using the inclusive plural.",
+      "explanationEs": "1 hermano dragón + 2 hermanas dragonas = tres hermanos. El rey + la reina = los reyes.",
+      "explanationEn": "1 brother + 2 sisters = tres hermanos. King + queen = los reyes.",
+      "lines": [
+        {
+          "speaker": "profesor",
+          "speakerName": "Prof. Eduardo Soto",
+          "textEs": "Si tengo un hermano dragón y dos hermanas dragonas, tengo tres {0}.",
+          "textEn": "If I have one dragon brother and two dragon sisters, I have three {0}."
+        },
+        {
+          "speaker": "estudiante",
+          "speakerName": "Toby",
+          "textEs": "¡Exacto! Y si vienen el rey dinosaurio y la reina dragón, son los {1}.",
+          "textEn": "Right! And if the dino king and dragon queen come, they are los {1}."
+        }
+      ],
+      "blanks": [
+        {
+          "id": "b1",
+          "options": [
+            "hermanos",
+            "hermanas",
+            "hermanoses"
+          ],
+          "correctOption": "hermanos"
+        },
+        {
+          "id": "b2",
+          "options": [
+            "reyes",
+            "reys",
+            "reinas"
+          ],
+          "correctOption": "reyes"
+        }
+      ]
+    },
+    {
+      "id": "u3-e8",
+      "unitId": 3,
+      "block": "practice",
+      "mechanic": "spot_the_error",
+      "sceneId": "mesa_inventario",
+      "promptEs": "¡Un marciano escribió mal su inventario de superhéroe! Encuentra el error y corrígelo.",
+      "promptEn": "A Martian misspelled his superhero inventory! Spot the error and fix it.",
+      "explanationEs": "\"Gafas\" se usa en plural y es femenino: \"unas gafas láser súper geniales\".",
+      "explanationEn": "\"Gafas\" is feminine plural: \"unas gafas láser\".",
+      "tokens": [
+        "El",
+        "robot",
+        "se",
+        "puso",
+        "una",
+        "gafas",
+        "láser",
+        "azules."
+      ],
+      "errorIndex": 4,
+      "correctionOptions": [
+        "unas",
+        "unos",
+        "un"
+      ],
+      "correctReplacement": "unas"
+    },
+    {
+      "id": "u3-e9",
+      "unitId": 3,
+      "block": "practice",
+      "mechanic": "word_transform",
+      "sceneId": "mesa_inventario",
+      "promptEs": "¡Dos autobuses voladores llevan a los niños al planeta de los dulces! Escribe el plural de \"autobús\" (¡ojo a la tilde!).",
+      "promptEn": "Two flying buses take kids to Candy Planet! Write the plural of \"autobús\" (watch the accent!).",
+      "attentionEs": "¡ATENCIÓN! Autobús pierde la tilde en plural.",
+      "attentionEn": "ATTENTION! Autobús loses its accent mark in plural.",
+      "explanationEs": "Autobús → autobuses (sin tilde, porque es palabra llana terminada en -s).",
+      "explanationEn": "Autobús → autobuses (no accent mark in plural).",
+      "sourceLabelEs": "Singular (con tilde)",
+      "sourceLabelEn": "Singular (with accent)",
+      "sourceWord": "el autobús",
+      "targetDirectionEs": "Plural (sin artículo)",
+      "targetDirectionEn": "Plural (no article)",
+      "acceptedAnswers": [
+        "autobuses",
+        "los autobuses"
+      ],
+      "tileHints": [
+        "autobus",
+        "es",
+        "autobús",
+        "s"
+      ]
+    },
+    {
+      "id": "u3-e10",
+      "unitId": 3,
+      "block": "exceptions",
+      "mechanic": "word_transform",
+      "sceneId": "mesa_inventario",
+      "promptEs": "¡El castillo flotante tiene mil puertas! Transforma \"habitación\" al plural recordando qué pasa con la tilde.",
+      "promptEn": "The floating castle has a thousand doors! Transform \"habitación\" to plural remembering the accent rule.",
+      "attentionEs": "¡ATENCIÓN! Las palabras terminadas en -ción y -sión pierden la tilde al pasar a plural.",
+      "attentionEn": "ATTENTION! Words ending in -ción and -sión drop their accent in plural.",
+      "explanationEs": "Habitación → habitaciones (sin tilde).",
+      "explanationEn": "Habitación → habitaciones (no accent).",
+      "sourceLabelEs": "Singular (en -ción)",
+      "sourceLabelEn": "Singular (in -ción)",
+      "sourceWord": "la habitación",
+      "targetDirectionEs": "Plural (sin artículo)",
+      "targetDirectionEn": "Plural (no article)",
+      "acceptedAnswers": [
+        "habitaciones",
+        "las habitaciones"
+      ],
+      "tileHints": [
+        "habitacion",
+        "es",
+        "habitación",
+        "s"
+      ]
+    },
+    {
+      "id": "u3-e11",
+      "unitId": 3,
+      "block": "exceptions",
+      "mechanic": "spot_the_error",
+      "sceneId": "mesa_inventario",
+      "promptEs": "¡Llueven albóndigas en Marte! Encuentra y corrige el error con los paraguas voladores del marciano.",
+      "promptEn": "It is raining meatballs on Mars! Spot and fix the error with the Martian’s flying umbrellas.",
+      "attentionEs": "¡ATENCIÓN! \"Paraguas\", \"lunes\", \"jueves\" y \"cumpleaños\" son invariables: nunca llevan -es.",
+      "attentionEn": "ATTENTION! \"Paraguas\", \"lunes\", \"jueves\", and \"cumpleaños\" are invariable.",
+      "explanationEs": "Se dice \"los paraguas voladores\" (nunca \"paraguases\").",
+      "explanationEn": "It is \"los paraguas\" (never \"paraguases\").",
+      "tokens": [
+        "El",
+        "marciano",
+        "abrió",
+        "los",
+        "paraguases",
+        "voladores",
+        "rápido."
+      ],
+      "errorIndex": 4,
+      "correctionOptions": [
+        "paraguas",
+        "paragua",
+        "paraguaces"
+      ],
+      "correctReplacement": "paraguas"
+    },
+    {
+      "id": "u3-e12",
+      "unitId": 3,
+      "block": "exceptions",
+      "mechanic": "tray_sort",
+      "sceneId": "mesa_inventario",
+      "promptEs": "¡Separa los trucos del mago! ¿Cuáles palabras son invariables en plural y cuáles pierden su tilde al añadir -es?",
+      "promptEn": "Sort the wizard’s tricks! Which words are invariable in plural and which drop their accent when adding -es?",
+      "attentionEs": "¡ATENCIÓN! Invariables: paraguas, lunes, cumpleaños. Pierden tilde: televisión, león, autobús.",
+      "attentionEn": "ATTENTION! Invariable: paraguas, lunes, cumpleaños. Drop accent: televisión, león, autobús.",
+      "explanationEs": "Paraguas, lunes y cumpleaños quedan iguales; televisión (televisiones), león (leones) y autobús (autobuses) pierden tilde.",
+      "explanationEn": "Paraguas, lunes, cumpleaños stay identical; televisión, león, autobús drop the accent.",
+      "trays": [
+        {
+          "id": "inv",
+          "labelEs": "Invariable (igual en plural)",
+          "labelEn": "Invariable (unchanged)"
+        },
+        {
+          "id": "tilde",
+          "labelEs": "+es y pierde tilde",
+          "labelEn": "+es & drops accent"
+        }
+      ],
+      "items": [
+        {
+          "id": "e1",
+          "textEs": "lunes (de tacos espaciales)",
+          "hintEn": "space taco Monday",
+          "correctTrayId": "inv"
+        },
+        {
+          "id": "e2",
+          "textEs": "televisión (holográfica)",
+          "hintEn": "holo TV",
+          "correctTrayId": "tilde"
+        },
+        {
+          "id": "e3",
+          "textEs": "paraguas (volador)",
+          "hintEn": "flying umbrella",
+          "correctTrayId": "inv"
+        },
+        {
+          "id": "e4",
+          "textEs": "león (con gafas)",
+          "hintEn": "lion with glasses",
+          "correctTrayId": "tilde"
+        },
+        {
+          "id": "e5",
+          "textEs": "cumpleaños (de dragón)",
+          "hintEn": "dragon birthday",
+          "correctTrayId": "inv"
+        },
+        {
+          "id": "e6",
+          "textEs": "autobús (espacial)",
+          "hintEn": "space bus",
+          "correctTrayId": "tilde"
+        }
+      ]
+    },
+    {
+      "id": "u3-e13",
+      "unitId": 3,
+      "block": "final",
+      "isFinalTest": true,
+      "mechanic": "word_transform",
+      "sceneId": "mesa_inventario",
+      "promptEs": "Prueba final 1 de 4: escribe el plural de \"televisión\" sin pistas.",
+      "promptEn": "Final test 1 of 4: write the plural of \"televisión\" with no hints.",
+      "explanationEs": "Televisión pierde la tilde al pasar a plural: televisiones.",
+      "explanationEn": "Televisión drops its accent in plural: televisiones.",
+      "sourceLabelEs": "Singular",
+      "sourceLabelEn": "Singular",
+      "sourceWord": "la televisión",
+      "targetDirectionEs": "Plural (sin artículo)",
+      "targetDirectionEn": "Plural (no article)",
+      "acceptedAnswers": [
+        "televisiones",
+        "las televisiones"
+      ],
+      "tileHints": [
+        "television",
+        "es",
+        "televisión",
+        "s"
+      ]
+    },
+    {
+      "id": "u3-e14",
+      "unitId": 3,
+      "block": "final",
+      "isFinalTest": true,
+      "mechanic": "spot_the_error",
+      "sceneId": "mesa_inventario",
+      "promptEs": "Prueba final 2 de 4: encuentra y corrige el error en la agenda semanal del dinosaurio.",
+      "promptEn": "Final test 2 of 4: spot and fix the error in the dinosaur’s weekly schedule.",
+      "explanationEs": "Los días de la semana terminados en -s son invariables: \"los lunes de tacos espaciales\".",
+      "explanationEn": "Weekdays ending in -s are invariable: \"los lunes\".",
+      "tokens": [
+        "Todos",
+        "los",
+        "luneses",
+        "comemos",
+        "tacos",
+        "espaciales."
+      ],
+      "errorIndex": 2,
+      "correctionOptions": [
+        "lunes",
+        "lune",
+        "luneces"
+      ],
+      "correctReplacement": "lunes"
+    },
+    {
+      "id": "u3-e15",
+      "unitId": 3,
+      "block": "final",
+      "isFinalTest": true,
+      "mechanic": "word_transform",
+      "sceneId": "mesa_inventario",
+      "promptEs": "Prueba final 3 de 4: escribe el plural de \"el lápiz\" (solo el sustantivo, recuerda la tilde).",
+      "promptEn": "Final test 3 of 4: write the plural of \"el lápiz\" (noun only, keep accent).",
+      "explanationEs": "Lápiz cambia -z a -ces y conserva la tilde: lápices.",
+      "explanationEn": "Lápiz changes -z to -ces and keeps its accent: lápices.",
+      "sourceLabelEs": "Singular",
+      "sourceLabelEn": "Singular",
+      "sourceWord": "el lápiz",
+      "targetDirectionEs": "Plural (sin artículo)",
+      "targetDirectionEn": "Plural (no article)",
+      "acceptedAnswers": [
+        "lápices",
+        "los lápices"
+      ],
+      "tileHints": [
+        "láp",
+        "ices",
+        "izes",
+        "lap"
+      ]
+    },
+    {
+      "id": "u3-e16",
+      "unitId": 3,
+      "block": "final",
+      "isFinalTest": true,
+      "mechanic": "roleplay_dialogue",
+      "sceneId": "mesa_inventario",
+      "promptEs": "Prueba final 4 de 4: completa el diálogo de la tienda de inventos locos sin pistas.",
+      "promptEn": "Final test 4 of 4: complete the crazy gadgets shop dialogue with no hints.",
+      "explanationEs": "\"Tijeras\" va siempre en plural femenino (unas tijeras) y \"jueves\" es invariable (los jueves).",
+      "explanationEn": "\"Tijeras\" is always feminine plural (unas tijeras) and \"jueves\" is invariable (los jueves).",
+      "lines": [
+        {
+          "speaker": "estudiante",
+          "speakerName": "Hugo",
+          "textEs": "Profe, ¿me prestas {0} tijeras mágicas para cortar estrellas?",
+          "textEn": "Teacher, can you lend me {0} magic scissors to cut stars?"
+        },
+        {
+          "speaker": "profesor",
+          "speakerName": "Prof. Eduardo Soto",
+          "textEs": "¡Claro! Recuerda que los {1} hacemos manualidades galácticas.",
+          "textEn": "Sure! Remember that on {1} we do galactic crafts."
+        }
+      ],
+      "blanks": [
+        {
+          "id": "b1",
+          "options": [
+            "unas",
+            "una",
+            "unos"
+          ],
+          "correctOption": "unas"
+        },
+        {
+          "id": "b2",
+          "options": [
+            "jueves",
+            "jueveses",
+            "jueve"
+          ],
+          "correctOption": "jueves"
+        }
+      ]
+    }
+  ]
+}

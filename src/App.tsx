@@ -1,5 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { voiceManager } from './audio/voiceManager';
+import { Loader2 } from 'lucide-react';
+import {
+  voiceManager,
+  type EasterEggSfxKind,
+  type SpanishVoiceOption,
+} from './audio/voiceManager';
 import { CozyViewport } from './components/CozyViewport';
 import { ExerciseDock, type FeedbackState } from './components/ExerciseDock';
 import { PortraitHintBanner } from './components/PortraitHintBanner';
@@ -9,8 +14,17 @@ import { TitleScreen } from './components/TitleScreen';
 import { TopHud } from './components/TopHud';
 import { UnitSummaryModal } from './components/UnitSummaryModal';
 import { UnitsDrawer } from './components/UnitsDrawer';
-import type { PlayerSaveData, SceneId } from './data/types';
-import { getUnitById, UNITS } from './data/units';
+import type {
+  PlayerSaveData,
+  SceneId,
+  UnitData,
+  UnitManifestItem,
+} from './data/types';
+import {
+  fetchManifest,
+  fetchUnitById,
+  getCachedUnit,
+} from './data/unitLoader';
 import {
   advanceAfterSolved,
   advanceTheorySlide,
@@ -26,13 +40,106 @@ import {
   type UnitSessionState,
 } from './game/engine';
 import type { ProfesorMood } from './three/characters';
-import type { CameraFocus, ProjectedPoint } from './three/CozySceneManager';
+import type {
+  CameraFocus,
+  EasterEggId,
+  ProjectedPoint,
+} from './three/CozySceneManager';
 import { resolveActivityStage } from './three/stageSelector';
+
+interface EasterJoke {
+  es: string;
+  en: string;
+}
+
+const EASTER_EGG_JOKES: Record<EasterEggId, { sfx: EasterEggSfxKind; lines: EasterJoke[] }> = {
+  easter_prof_boop: {
+    sfx: 'boing',
+    lines: [
+      {
+        es: '¡Ey! ¡Despacio, que despeinas al profe!',
+        en: "Hey! Easy there, you're messing up the teacher's hair!",
+      },
+      {
+        es: '¡Boing! ¡Oye, mi frente no es un botón!',
+        en: "Boing! Hey, my forehead isn't a button!",
+      },
+      {
+        es: '¡Ja, ja! ¿Estabas revisando si estoy despierto?',
+        en: "Ha ha! Were you checking if I'm awake?",
+      },
+    ],
+  },
+  easter_mug: {
+    sfx: 'mug_drop',
+    lines: [
+      {
+        es: '¡Ay, mi taza! ¡Menos mal que ya me la había tomado!',
+        en: 'Oh no, my mug! Good thing I already drank it!',
+      },
+      {
+        es: '¡Ups! ¡Otra taza que intenta escapar de la clase!',
+        en: 'Oops! Another mug trying to escape class!',
+      },
+      {
+        es: '¡Cuidado! ¡Un alienígena seguro la empujó!',
+        en: 'Watch out! An alien definitely pushed it!',
+      },
+    ],
+  },
+  easter_lamp: {
+    sfx: 'disco',
+    lines: [
+      {
+        es: '¡Oye, que esto es clase, no discoteca!',
+        en: 'Hey, this is class, not a disco!',
+      },
+      {
+        es: '¡Fiesta de gramática con luces disco!',
+        en: 'Grammar party with disco lights!',
+      },
+    ],
+  },
+  easter_window: {
+    sfx: 'ufo_dino',
+    lines: [
+      {
+        es: '¡Mira! ¡Un dinosaurio también quiere aprender español!',
+        en: 'Look! A dinosaur wants to learn Spanish too!',
+      },
+      {
+        es: '¡Guau! ¡Un platillo volador espiando nuestra clase!',
+        en: 'Whoa! A flying saucer spying on our class!',
+      },
+    ],
+  },
+  easter_books: {
+    sfx: 'book_jingle',
+    lines: [
+      {
+        es: '¡Los libros están tan emocionados que bailan!',
+        en: 'The books are so excited they are dancing!',
+      },
+      {
+        es: '¡Cuidado, que los lápices armaron una fiesta!',
+        en: 'Watch out, the pencils started a dance party!',
+      },
+    ],
+  },
+};
 
 export default function App() {
   const [save, setSave] = useState<PlayerSaveData>(() => loadSaveData());
   const [view, setView] = useState<'title' | 'lesson'>('title');
   const [unitsModalOpen, setUnitsModalOpen] = useState(false);
+
+  // Dynamic external curriculum manifest + on-demand loaded unit
+  const [manifestUnits, setManifestUnits] = useState<UnitManifestItem[]>([]);
+  const [manifestLoading, setManifestLoading] = useState(true);
+  const [manifestError, setManifestError] = useState<string | null>(null);
+  const [activeUnit, setActiveUnit] = useState<UnitData | null>(null);
+  const [loadingUnitId, setLoadingUnitId] = useState<number | null>(null);
+  const [unitLoadError, setUnitLoadError] = useState<string | null>(null);
 
   const [session, setSession] = useState<UnitSessionState | null>(null);
   const [solved, setSolved] = useState(false);
@@ -55,11 +162,42 @@ export default function App() {
 
   const focusTimerRef = useRef<number | null>(null);
   const moodTimerRef = useRef<number | null>(null);
+  const easterTimerRef = useRef<number | null>(null);
+  const easterCountersRef = useRef<Record<string, number>>({});
   const zoomStartMsRef = useRef<number>(0);
+  const loadSeqRef = useRef<number>(0);
+  const didAutostartRef = useRef<boolean>(false);
+
+  // Available Spanish voices for TopHud Voice Picker
+  const [availableVoices, setAvailableVoices] = useState<SpanishVoiceOption[]>([]);
+  // Active playful easter-egg speech bubble (never touches exercise state!)
+  const [easterBubble, setEasterBubble] = useState<EasterJoke | null>(null);
 
   // State specific to `scene_click_tag` mechanic synced with Three.js Raycaster
   const [selectedObjectId, setSelectedObjectId] = useState<string | null>(null);
   const [taggedObjectMap, setTaggedObjectMap] = useState<Record<string, string>>({});
+
+  // Load ONLY lightweight manifest.json at startup (supports 100+ units without bundling)
+  const loadManifestList = useCallback(async () => {
+    setManifestLoading(true);
+    setManifestError(null);
+    try {
+      const manifest = await fetchManifest();
+      setManifestUnits(manifest.units);
+    } catch (err) {
+      setManifestError(
+        err instanceof Error
+          ? err.message
+          : 'No se pudo cargar el índice de unidades.'
+      );
+    } finally {
+      setManifestLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    void loadManifestList();
+  }, [loadManifestList]);
 
   // Mobile-friendly audio unlock on first pointer or touch anywhere in the app
   useEffect(() => {
@@ -70,6 +208,11 @@ export default function App() {
       window.removeEventListener('pointerdown', unlock);
       window.removeEventListener('touchstart', unlock);
     };
+  }, []);
+
+  // Subscribe to Spanish voices list
+  useEffect(() => {
+    return voiceManager.subscribeVoices(setAvailableVoices);
   }, []);
 
   // Subscribe to TTS speaking state for Profesor Eduardo Soto & automatic camera pull-back
@@ -90,24 +233,31 @@ export default function App() {
     });
   }, []);
 
-  // Sync voice mute setting & persist save data
+  // Sync voice mute, preferred voice URI, & persist save data
   useEffect(() => {
     voiceManager.setMuted(save.voiceMuted);
+    voiceManager.setPreferredVoiceURI(save.preferredVoiceURI ?? '');
     persistSaveData(save);
   }, [save]);
 
-  const activeUnit = useMemo(() => {
+  const currentManifestItem = useMemo<UnitManifestItem | null>(() => {
+    if (manifestUnits.length === 0) return null;
     const id = session?.unitId ?? save.currentUnitId;
-    return getUnitById(id);
-  }, [session?.unitId, save.currentUnitId]);
+    return manifestUnits.find((u) => u.id === id) ?? manifestUnits[0];
+  }, [manifestUnits, session?.unitId, save.currentUnitId]);
+
+  const loadingManifestItem = useMemo<UnitManifestItem | null>(() => {
+    if (loadingUnitId === null) return null;
+    return manifestUnits.find((u) => u.id === loadingUnitId) ?? null;
+  }, [manifestUnits, loadingUnitId]);
 
   const activeExercise = useMemo(() => {
-    if (!session) return null;
+    if (!session || !activeUnit) return null;
     return getActiveExercise(session, activeUnit);
   }, [session, activeUnit]);
 
   const activeTheorySlide = useMemo(() => {
-    if (!session || session.phase !== 'theory') return null;
+    if (!session || !activeUnit || session.phase !== 'theory') return null;
     return activeUnit.theorySlides[session.theoryIndex] ?? null;
   }, [session, activeUnit]);
 
@@ -132,7 +282,7 @@ export default function App() {
 
   // Determine current 3D diorama scene
   const currentSceneId: SceneId = useMemo(() => {
-    if (view === 'title' || !session) return 'estudio_profesor';
+    if (view === 'title' || !session || !activeUnit) return 'estudio_profesor';
     if (session.phase === 'theory' && activeTheorySlide) {
       return activeTheorySlide.sceneId;
     }
@@ -140,7 +290,7 @@ export default function App() {
       return activeExercise.sceneId;
     }
     return activeUnit.primarySceneId;
-  }, [view, session, activeTheorySlide, activeExercise, activeUnit.primarySceneId]);
+  }, [view, session, activeTheorySlide, activeExercise, activeUnit]);
 
   // Highlighted 3D objects for current exercise
   const targetObjectIds = useMemo(() => {
@@ -187,7 +337,7 @@ export default function App() {
     setTaggedObjectMap({});
     setSceneViewOnly(false);
 
-    if (view !== 'lesson' || !session) {
+    if (view !== 'lesson' || !session || !activeUnit) {
       voiceManager.cancelSpeech();
       setSelectedObjectId(null);
       setCameraFocus('exercise');
@@ -233,62 +383,106 @@ export default function App() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [view, exerciseRunKey]);
 
-  const startUnit = useCallback((unitId: number, jumpToExerciseIndex?: number) => {
-    const unit = getUnitById(unitId);
-    const baseSession = createUnitSession(unit);
-    const nextSession: UnitSessionState =
-      typeof jumpToExerciseIndex === 'number' &&
-      jumpToExerciseIndex >= 0 &&
-      jumpToExerciseIndex < unit.exercises.length
-        ? {
-            ...baseSession,
-            phase: 'exercise',
-            exerciseIndex: jumpToExerciseIndex,
-          }
-        : baseSession;
+  const openLoadedUnit = useCallback(
+    (unit: UnitData, jumpToExerciseIndex?: number) => {
+      const baseSession = createUnitSession(unit);
+      const nextSession: UnitSessionState =
+        typeof jumpToExerciseIndex === 'number' &&
+        jumpToExerciseIndex >= 0 &&
+        jumpToExerciseIndex < unit.exercises.length
+          ? {
+              ...baseSession,
+              phase: 'exercise',
+              exerciseIndex: jumpToExerciseIndex,
+            }
+          : baseSession;
 
-    setSession(nextSession);
-    setView('lesson');
-    setUnitsModalOpen(false);
-    setSave((prev) => ({ ...prev, currentUnitId: unitId }));
-    if (document.activeElement instanceof HTMLElement) {
-      document.activeElement.blur();
-    }
-  }, []);
+      setActiveUnit(unit);
+      setSession(nextSession);
+      setView('lesson');
+      setUnitsModalOpen(false);
+      setUnitLoadError(null);
+      setSave((prev) => ({ ...prev, currentUnitId: unit.id }));
+      if (document.activeElement instanceof HTMLElement) {
+        document.activeElement.blur();
+      }
+    },
+    []
+  );
 
-  // Support ?autostart=1 (and optional ?unit=1&ex=8 for direct lesson jump)
+  // Dynamically fetch unit JSON on demand (instant if already cached in memory!)
+  const startUnit = useCallback(
+    async (unitId: number, jumpToExerciseIndex?: number) => {
+      const reqSeq = ++loadSeqRef.current;
+      setUnitLoadError(null);
+
+      const cached = getCachedUnit(unitId);
+      if (cached) {
+        openLoadedUnit(cached, jumpToExerciseIndex);
+        return;
+      }
+
+      setLoadingUnitId(unitId);
+      try {
+        const unit = await fetchUnitById(unitId, manifestUnits);
+        if (loadSeqRef.current !== reqSeq) return;
+        openLoadedUnit(unit, jumpToExerciseIndex);
+      } catch (err) {
+        if (loadSeqRef.current !== reqSeq) return;
+        setUnitLoadError(
+          err instanceof Error
+            ? err.message
+            : `No se pudo descargar la unidad ${unitId}.`
+        );
+      } finally {
+        if (loadSeqRef.current === reqSeq) {
+          setLoadingUnitId(null);
+        }
+      }
+    },
+    [manifestUnits, openLoadedUnit]
+  );
+
+  // Support ?autostart=1 (and optional ?unit=N&ex=M for direct lesson jump to any manifest unit)
   useEffect(() => {
+    if (didAutostartRef.current || manifestUnits.length === 0) return;
     const params = new URLSearchParams(window.location.search);
     if (params.get('autostart') === '1') {
+      didAutostartRef.current = true;
       const unitParam = Number(params.get('unit'));
       const exParam = params.get('ex');
+      const matchedUnit = Number.isFinite(unitParam)
+        ? manifestUnits.find((u) => u.id === unitParam || u.number === unitParam)
+        : undefined;
       const targetUnit =
-        Number.isFinite(unitParam) && unitParam >= 1 && unitParam <= UNITS.length
-          ? unitParam
-          : save.currentUnitId || 1;
+        matchedUnit?.id ??
+        manifestUnits.find((u) => u.id === save.currentUnitId)?.id ??
+        manifestUnits[0].id;
       const exIndex =
         exParam !== null && Number.isFinite(Number(exParam))
           ? Number(exParam) - 1
           : undefined;
-      startUnit(targetUnit, exIndex);
+      void startUnit(targetUnit, exIndex);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [manifestUnits, save.currentUnitId, startUnit]);
 
   const handleStartCurrentOrNextUnit = useCallback(() => {
+    if (manifestUnits.length === 0) return;
     const firstIncomplete =
-      UNITS.find((u) => {
+      manifestUnits.find((u) => {
         const p = save.units[u.id];
-        return !p || p.completedIds.length < u.exercises.length;
-      }) ?? UNITS[0];
-    const currentProg = save.units[save.currentUnitId];
-    const currentUnitData = getUnitById(save.currentUnitId);
+        return !p || p.completedIds.length < u.exerciseCount;
+      }) ?? manifestUnits[0];
+    const currentManifest = manifestUnits.find((u) => u.id === save.currentUnitId);
+    const currentProg = currentManifest ? save.units[currentManifest.id] : undefined;
     const targetId =
-      currentProg && currentProg.completedIds.length < currentUnitData.exercises.length
-        ? save.currentUnitId
+      currentManifest &&
+      currentProg &&
+      currentProg.completedIds.length < currentManifest.exerciseCount
+        ? currentManifest.id
         : firstIncomplete.id;
-    startUnit(targetId);
-  }, [save.currentUnitId, save.units, startUnit]);
+    void startUnit(targetId);
+  }, [manifestUnits, save.currentUnitId, save.units, startUnit]);
 
   const pulseProfesorMood = useCallback((mood: 'correct' | 'incorrect') => {
     setReactionMood(mood);
@@ -326,7 +520,7 @@ export default function App() {
 
   const handleSolved = useCallback(
     (accentNotice?: string) => {
-      if (!activeExercise || solved || !session) return;
+      if (!activeExercise || solved || !session || !activeUnit) return;
       cancelProfessorZoomEarly();
       const spoken = voiceManager.speakConfirm();
       pulseProfesorMood('correct');
@@ -375,11 +569,11 @@ export default function App() {
         };
       });
     },
-    [activeExercise, solved, session, activeUnit.id, cancelProfessorZoomEarly, pulseProfesorMood]
+    [activeExercise, solved, session, activeUnit, cancelProfessorZoomEarly, pulseProfesorMood]
   );
 
   const handleNextAfterSolved = useCallback(() => {
-    if (!session) return;
+    if (!session || !activeUnit) return;
     voiceManager.playSoftClick();
     const next = advanceAfterSolved(session, activeUnit);
     setSession(next);
@@ -424,6 +618,35 @@ export default function App() {
       }
     },
     [view, activeExercise, solved, taggedObjectMap, cancelProfessorZoomEarly]
+  );
+
+  // Playful 3D classroom easter egg handler — NEVER modifies or submits the active exercise!
+  const handleEasterEggTrigger = useCallback(
+    (eggId: EasterEggId, variant?: 'dino' | 'ufo') => {
+      voiceManager.unlockAudio();
+      const spec = EASTER_EGG_JOKES[eggId];
+      if (!spec) return;
+
+      let chosen: EasterJoke;
+      if (eggId === 'easter_window' && variant) {
+        chosen = variant === 'ufo' ? spec.lines[1] : spec.lines[0];
+      } else {
+        const count = easterCountersRef.current[eggId] ?? 0;
+        chosen = spec.lines[count % spec.lines.length];
+        easterCountersRef.current[eggId] = count + 1;
+      }
+
+      document.body.dataset.lastEasterEgg = eggId;
+      voiceManager.speakEasterEgg(chosen.es, spec.sfx);
+      setEasterBubble(chosen);
+      if (easterTimerRef.current !== null) {
+        window.clearTimeout(easterTimerRef.current);
+      }
+      easterTimerRef.current = window.setTimeout(() => {
+        setEasterBubble(null);
+      }, 3400);
+    },
+    []
   );
 
   const handlePickSceneTag = useCallback(
@@ -472,13 +695,20 @@ export default function App() {
   );
 
   const overallPercent = useMemo(() => {
-    const total = UNITS.reduce((acc, u) => acc + u.exercises.length, 0);
-    const done = UNITS.reduce(
-      (acc, u) => acc + (save.units[u.id]?.completedIds.length ?? 0),
+    const total = manifestUnits.reduce((acc, u) => acc + u.exerciseCount, 0);
+    const done = manifestUnits.reduce(
+      (acc, u) => acc + Math.min(u.exerciseCount, save.units[u.id]?.completedIds.length ?? 0),
       0
     );
     return total > 0 ? Math.round((done / total) * 100) : 0;
-  }, [save.units]);
+  }, [manifestUnits, save.units]);
+
+  const nextManifestUnit = useMemo<UnitManifestItem | null>(() => {
+    if (!activeUnit || manifestUnits.length === 0) return null;
+    const idx = manifestUnits.findIndex((u) => u.id === activeUnit.id);
+    if (idx < 0 || idx + 1 >= manifestUnits.length) return null;
+    return manifestUnits[idx + 1];
+  }, [activeUnit, manifestUnits]);
 
   const hudBlockLabel = useMemo(() => {
     if (!session) return undefined;
@@ -491,7 +721,7 @@ export default function App() {
   }, [session, activeExercise]);
 
   const hudProgressText = useMemo(() => {
-    if (!session) return undefined;
+    if (!session || !activeUnit) return undefined;
     if (session.phase === 'theory') {
       return `${session.theoryIndex + 1}/${activeUnit.theorySlides.length}`;
     }
@@ -511,35 +741,44 @@ export default function App() {
     return 'idle';
   }, [reactionMood, isSpeaking]);
 
-  // Subtle contextual speech bubble next to Profesor Eduardo Soto
-  const professorBubbleText = useMemo(() => {
-    if (view !== 'lesson' || !session || sceneViewOnly) return '';
-    if (feedback) return feedback.headline;
+  // Subtle contextual speech bubble next to Profesor Eduardo Soto (easter egg jokes override temporarily)
+  const professorBubble = useMemo<{ es: string; en?: string; isEgg?: boolean }>(() => {
+    if (easterBubble && !sceneViewOnly) {
+      return { es: easterBubble.es, en: easterBubble.en, isEgg: true };
+    }
+    if (view !== 'lesson' || !session || sceneViewOnly) return { es: '' };
+    if (feedback) return { es: feedback.headline };
     if (session.phase === 'theory') {
-      return '¡Fíjate bien en esta regla de la pizarra!';
+      return { es: '¡Fíjate bien en esta regla de la pizarra!' };
     }
     if (activeExercise) {
       if (activityStage.kind === 'family_tree') {
-        return '¡Observa el árbol de monigotes y completa la frase!';
+        return { es: '¡Observa el árbol de monigotes y completa la frase!' };
       }
       if (activeExercise.mechanic === 'scene_click_tag') {
-        return '¡Toca cada figura 3D y elige la etiqueta correcta!';
+        return { es: '¡Toca cada figura 3D y elige la etiqueta correcta!' };
       }
       if (activeExercise.mechanic === 'word_transform') {
-        return '¡Construye la palabra con las fichas o tu teclado!';
+        return { es: '¡Construye la palabra con las fichas o tu teclado!' };
       }
       if (activeExercise.mechanic === 'spot_the_error') {
-        return '¡Encuentra la trampa escondida en la frase!';
+        return { es: '¡Encuentra la trampa escondida en la frase!' };
       }
-      return '¡Escucha con atención y resuelve el reto!';
+      return { es: '¡Escucha con atención y resuelve el reto!' };
     }
-    return '';
-  }, [view, session, sceneViewOnly, feedback, activeExercise, activityStage.kind]);
+    return { es: '' };
+  }, [easterBubble, view, session, sceneViewOnly, feedback, activeExercise, activityStage.kind]);
 
   const canToggleSceneView =
     view === 'lesson' &&
     Boolean(session) &&
     (session?.phase === 'exercise' || session?.phase === 'reinforcement');
+
+  const hudUnitLabel = activeUnit
+    ? `${activeUnit.code}: ${activeUnit.titleEs}`
+    : currentManifestItem
+      ? `${currentManifestItem.code}: ${currentManifestItem.titleEs}`
+      : 'Estudio Español';
 
   return (
     <div className="relative w-full h-[100dvh] overflow-hidden">
@@ -555,6 +794,7 @@ export default function App() {
         selectedObjectId={selectedObjectId}
         taggedObjectMap={taggedObjectMap}
         onObjectClick={handleSceneObjectClick}
+        onEasterEggTrigger={handleEasterEggTrigger}
         onCanvasInteract={cancelProfessorZoomEarly}
         onProfesorAnchorChange={setProfAnchor}
         interactivePinsVisible={
@@ -567,22 +807,32 @@ export default function App() {
 
       {/* Subtle speech bubble beside Profesor Eduardo Soto */}
       <ProfessorSpeechBubble
-        textEs={professorBubbleText}
+        textEs={professorBubble.es}
+        textEn={professorBubble.en}
+        englishSubtitles={save.englishSubtitles}
+        isEasterEgg={Boolean(professorBubble.isEgg)}
         anchor={profAnchor}
-        visible={view === 'lesson' && !unitsModalOpen && !sceneViewOnly && session?.phase !== 'summary'}
+        visible={
+          (view === 'lesson' || Boolean(easterBubble)) &&
+          !unitsModalOpen &&
+          !sceneViewOnly &&
+          session?.phase !== 'summary'
+        }
         isSpeaking={isSpeaking}
       />
 
       {/* Always-visible Compact Top HUD */}
       <TopHud
         mode={view}
-        unitLabel={`${activeUnit.code}: ${activeUnit.titleEs}`}
+        unitLabel={hudUnitLabel}
         blockLabel={hudBlockLabel}
         progressText={hudProgressText}
         score={save.totalScore}
         streak={save.streak}
         englishSubtitles={save.englishSubtitles}
         voiceMuted={save.voiceMuted}
+        availableVoices={availableVoices}
+        preferredVoiceURI={save.preferredVoiceURI ?? ''}
         canRepeatAudio={view === 'lesson'}
         canToggleSceneView={canToggleSceneView}
         sceneViewOnly={sceneViewOnly}
@@ -600,6 +850,12 @@ export default function App() {
         onToggleMute={() =>
           setSave((prev) => ({ ...prev, voiceMuted: !prev.voiceMuted }))
         }
+        onSelectVoice={(voiceURI) =>
+          setSave((prev) => ({ ...prev, preferredVoiceURI: voiceURI }))
+        }
+        onPreviewVoice={(voiceURI) => {
+          voiceManager.previewVoice(voiceURI);
+        }}
         onRepeatAudio={() => {
           voiceManager.unlockAudio();
           triggerProfessorCameraFocus(2300);
@@ -617,42 +873,89 @@ export default function App() {
       {/* Title Screen Overlay */}
       {view === 'title' && (
         <TitleScreen
-          activeUnit={getUnitById(save.currentUnitId)}
+          activeUnit={currentManifestItem}
+          totalUnits={manifestUnits.length}
+          loadingManifest={manifestLoading}
+          loadingUnit={loadingUnitId !== null}
+          errorMessage={manifestError || unitLoadError}
           overallPercent={overallPercent}
           englishSubtitles={save.englishSubtitles}
           onStartLesson={handleStartCurrentOrNextUnit}
           onOpenUnits={() => setUnitsModalOpen(true)}
+          onRetryManifest={() => void loadManifestList()}
         />
       )}
 
-      {/* Lesson Mode: Block 1 Theory Chalkboard */}
-      {view === 'lesson' && session?.phase === 'theory' && activeTheorySlide && (
+      {/* Brief diegetic loading overlay while an uncached unit JSON is fetched */}
+      {loadingUnitId !== null && !unitsModalOpen && view === 'lesson' && (
         <div
-          onPointerDown={cancelProfessorZoomEarly}
-          className="pointer-events-none fixed inset-x-0 bottom-0 z-20 px-3 pb-3 sm:px-5 sm:pb-4"
+          role="status"
+          aria-live="polite"
+          data-testid="unit-loading-overlay"
+          className="fixed inset-0 z-30 flex items-center justify-center bg-[#1b140f]/45 px-4"
         >
-          <TheoryChalkboard
-            unitTitleEs={`${activeUnit.code} · ${activeUnit.titleEs}`}
-            slide={activeTheorySlide}
-            slideIndex={session.theoryIndex}
-            totalSlides={activeUnit.theorySlides.length}
-            englishSubtitles={save.englishSubtitles}
-            onPrev={() => {
-              voiceManager.playSoftClick();
-              setSession((prev) => (prev ? previousTheorySlide(prev) : prev));
-            }}
-            onNext={() => {
-              voiceManager.playSoftClick();
-              setSession((prev) =>
-                prev ? advanceTheorySlide(prev, activeUnit) : prev
-              );
-            }}
-          />
+          <div className="flex items-center gap-3 rounded-xl bg-[#faf3e4] border-2 border-[#7c593e] px-5 py-3.5 shadow-2xl">
+            <Loader2 className="w-5 h-5 animate-spin text-[#b85a3a]" />
+            <div>
+              <p className="font-display text-sm sm:text-base font-bold text-[#2b2019]">
+                Cargando clase...
+              </p>
+              {loadingManifestItem && (
+                <p className="text-xs text-[#6f5744]">
+                  {loadingManifestItem.code} · {loadingManifestItem.titleEs}
+                </p>
+              )}
+            </div>
+          </div>
         </div>
       )}
 
+      {/* Non-blocking unit download error toast inside lesson view */}
+      {unitLoadError && view === 'lesson' && (
+        <div className="fixed top-14 left-1/2 -translate-x-1/2 z-40 rounded-lg bg-[#f9e1dc] border border-[#c46a47] px-4 py-2 text-xs text-[#7a291a] shadow-lg flex items-center gap-3">
+          <span>{unitLoadError}</span>
+          <button
+            type="button"
+            onClick={() => setUnitLoadError(null)}
+            className="font-semibold underline hover:no-underline"
+          >
+            Cerrar
+          </button>
+        </div>
+      )}
+
+      {/* Lesson Mode: Block 1 Theory Chalkboard */}
+      {view === 'lesson' &&
+        activeUnit &&
+        session?.phase === 'theory' &&
+        activeTheorySlide && (
+          <div
+            onPointerDown={cancelProfessorZoomEarly}
+            className="pointer-events-none fixed inset-x-0 bottom-0 z-20 px-3 pb-3 sm:px-5 sm:pb-4"
+          >
+            <TheoryChalkboard
+              unitTitleEs={`${activeUnit.code} · ${activeUnit.titleEs}`}
+              slide={activeTheorySlide}
+              slideIndex={session.theoryIndex}
+              totalSlides={activeUnit.theorySlides.length}
+              englishSubtitles={save.englishSubtitles}
+              onPrev={() => {
+                voiceManager.playSoftClick();
+                setSession((prev) => (prev ? previousTheorySlide(prev) : prev));
+              }}
+              onNext={() => {
+                voiceManager.playSoftClick();
+                setSession((prev) =>
+                  prev ? advanceTheorySlide(prev, activeUnit) : prev
+                );
+              }}
+            />
+          </div>
+        )}
+
       {/* Lesson Mode: Interactive Exercise Dock (Blocks 2, 3, 4 & Reinforcement) */}
       {view === 'lesson' &&
+        activeUnit &&
         session &&
         (session.phase === 'exercise' || session.phase === 'reinforcement') &&
         activeExercise && (
@@ -676,7 +979,7 @@ export default function App() {
         )}
 
       {/* Lesson Mode: Unit Complete Mastery Summary */}
-      {view === 'lesson' && session?.phase === 'summary' && (
+      {view === 'lesson' && activeUnit && session?.phase === 'summary' && (
         <UnitSummaryModal
           unit={activeUnit}
           stars={calculateStars(
@@ -687,21 +990,26 @@ export default function App() {
           firstTryCount={session.firstTryCorrectIds.length}
           totalExercises={activeUnit.exercises.length}
           reinforcedCount={session.missedIds.length}
-          hasNextUnit={activeUnit.id < UNITS.length}
+          hasNextUnit={Boolean(nextManifestUnit)}
           englishSubtitles={save.englishSubtitles}
-          onReplay={() => startUnit(activeUnit.id)}
-          onNextUnit={() => startUnit(Math.min(UNITS.length, activeUnit.id + 1))}
+          onReplay={() => void startUnit(activeUnit.id)}
+          onNextUnit={() => {
+            if (nextManifestUnit) {
+              void startUnit(nextManifestUnit.id);
+            }
+          }}
           onOpenUnits={() => setUnitsModalOpen(true)}
         />
       )}
 
-      {/* Units Selector Overlay (all 5 units freely open from the start) */}
+      {/* Units Selector Overlay (loads dynamically from manifest.json — ready for 105+ units) */}
       {unitsModalOpen && (
         <UnitsDrawer
-          units={UNITS}
+          units={manifestUnits}
+          loadingUnitId={loadingUnitId}
           save={save}
           englishSubtitles={save.englishSubtitles}
-          onSelectUnit={(id) => startUnit(id)}
+          onSelectUnit={(id) => void startUnit(id)}
           onResetUnit={(unitId) => {
             voiceManager.playSoftClick();
             setSave((prev) => resetUnitInSave(prev, unitId));

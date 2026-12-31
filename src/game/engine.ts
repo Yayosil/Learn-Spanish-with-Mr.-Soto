@@ -285,14 +285,18 @@ export function calculateStars(firstTryCount: number, totalExercises: number): n
 }
 
 export function getUnitCompletionPercent(
-  unit: UnitData,
+  unit: { id: number; exercises?: { length: number }; exerciseCount?: number },
   save: PlayerSaveData
 ): number {
   const progress = save.units[unit.id];
-  if (!progress || unit.exercises.length === 0) return 0;
+  const totalCount =
+    typeof unit.exerciseCount === 'number'
+      ? unit.exerciseCount
+      : (unit.exercises?.length ?? 0);
+  if (!progress || totalCount === 0) return 0;
   return Math.min(
     100,
-    Math.round((progress.completedIds.length / unit.exercises.length) * 100)
+    Math.round((progress.completedIds.length / totalCount) * 100)
   );
 }
 
@@ -305,13 +309,8 @@ export function getDefaultSaveData(): PlayerSaveData {
     currentUnitId: 1,
     englishSubtitles: false,
     voiceMuted: false,
-    units: {
-      1: { completedIds: [], bestScore: 0, stars: 0 },
-      2: { completedIds: [], bestScore: 0, stars: 0 },
-      3: { completedIds: [], bestScore: 0, stars: 0 },
-      4: { completedIds: [], bestScore: 0, stars: 0 },
-      5: { completedIds: [], bestScore: 0, stars: 0 },
-    },
+    preferredVoiceURI: '',
+    units: {},
   };
 }
 

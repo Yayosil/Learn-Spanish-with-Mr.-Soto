@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "units": [
+    {
+      "id": 1,
+      "number": 1,
+      "code": "U1",
+      "titleEs": "El hijo, la hija",
+      "subtitleEs": "Masculino y femenino: héroes, magos y familias locas",
+      "subtitleEn": "Masculine & feminine: heroes, wizards & wild families",
+      "sceneId": "galeria_personas",
+      "accentColor": "#c46a47",
+      "exerciseCount": 16,
+      "file": "unit-001.json"
+    },
+    {
+      "id": 2,
+      "number": 2,
+      "code": "U2",
+      "titleEs": "El libro, la silla",
+      "subtitleEs": "Cosas locas, piratas y animales fantásticos",
+      "subtitleEn": "Wacky objects, pirates & fantastic animals",
+      "sceneId": "aula_objetos",
+      "accentColor": "#5c8a66",
+      "exerciseCount": 16,
+      "file": "unit-002.json"
+    },
+    {
+      "id": 3,
+      "number": 3,
+      "code": "U3",
+      "titleEs": "Un libro, dos libros",
+      "subtitleEs": "Singular y plural: peces ninja y paraguas voladores",
+      "subtitleEn": "Singular & plural: ninja fish & flying umbrellas",
+      "sceneId": "mesa_inventario",
+      "accentColor": "#3d7282",
+      "exerciseCount": 16,
+      "file": "unit-003.json"
+    },
+    {
+      "id": 4,
+      "number": 4,
+      "code": "U4",
+      "titleEs": "Un, una, unos, unas",
+      "subtitleEs": "Artículos indefinidos: tiendas espaciales y águilas robot",
+      "subtitleEn": "Indefinite articles: space shops & robotic eagles",
+      "sceneId": "taquilla_tienda",
+      "accentColor": "#9c6244",
+      "exerciseCount": 16,
+      "file": "unit-004.json"
+    },
+    {
+      "id": 5,
+      "number": 5,
+      "code": "U5",
+      "titleEs": "Es astronauta / Es un astronauta valiente",
+      "subtitleEs": "¿Con artículo o sin artículo (Ø)? Club de dragones y marcianos",
+      "subtitleEn": "Article vs. zero article (Ø): dragon & Martian club",
+      "sceneId": "cafeteria_charla",
+      "accentColor": "#6f5c8a",
+      "exerciseCount": 16,
+      "file": "unit-005.json"
+    }
+  ]
+}

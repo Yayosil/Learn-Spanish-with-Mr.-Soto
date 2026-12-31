@@ -52,14 +52,20 @@ export interface AnimatedMonigoteHandle {
   baseY: number;
   popIn: () => void;
   hop: () => void;
+  celebrateSpin: () => void;
+  confusedWobble: () => void;
   update: (dt: number, elapsed: number) => void;
 }
 
 export interface ProfesorEduardoHandle {
   group: THREE.Group;
   speechAnchorLocal: THREE.Vector3;
+  headHitMesh: THREE.Mesh;
+  mugHitMesh: THREE.Mesh;
   setMood: (mood: ProfesorMood) => void;
   getMood: () => ProfesorMood;
+  triggerBoop: () => void;
+  triggerMugFall: () => void;
   update: (dt: number, elapsed: number) => void;
 }
 
@@ -68,6 +74,7 @@ export interface WoodenFamilyTreeHandle {
   monigotes: AnimatedMonigoteHandle[];
   triggerPopIn: () => void;
   triggerCelebrate: () => void;
+  triggerConfused: () => void;
   update: (dt: number, elapsed: number) => void;
 }
 
@@ -727,14 +734,41 @@ export function createMonigote(
     group.add(plaque);
   }
 
+  // Floating yellow '?' low-poly indicator shown briefly during confused wobble
+  const questionMark = new THREE.Group();
+  const qMat = new THREE.MeshStandardMaterial({
+    color: 0xffcc33,
+    roughness: 0.45,
+    emissive: 0xffaa00,
+    emissiveIntensity: 0.25,
+  });
+  const qHook = new THREE.Mesh(
+    new THREE.TorusGeometry(0.055, 0.018, 6, 12, Math.PI * 1.45),
+    qMat
+  );
+  qHook.position.y = 0.07;
+  qHook.rotation.z = -0.3;
+  questionMark.add(qHook);
+  const qStem = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.055, 0.03), qMat);
+  qStem.position.y = 0.015;
+  questionMark.add(qStem);
+  const qDot = new THREE.Mesh(new THREE.SphereGeometry(0.02, 6, 6), qMat);
+  qDot.position.y = -0.04;
+  questionMark.add(qDot);
+  questionMark.position.set(0, 1.02 * heightMul, 0.06);
+  questionMark.visible = false;
+  group.add(questionMark);
+
   const baseScale = options.scale ?? 1;
   group.scale.setScalar(baseScale);
   configureShadows(group);
 
-  // Lightweight procedural animation state
+  // Lightweight procedural comic animation state
   const phaseOffset = options.phaseOffset ?? Math.random() * Math.PI * 2;
   let popProgress = 1;
   let hopProgress = 1;
+  let spinProgress = 1;
+  let confusedProgress = 1;
 
   const handle: AnimatedMonigoteHandle = {
     group,
@@ -753,13 +787,28 @@ export function createMonigote(
     hop() {
       hopProgress = 0;
     },
+    celebrateSpin() {
+      spinProgress = 0;
+    },
+    confusedWobble() {
+      confusedProgress = 0;
+    },
     update(dt: number, elapsed: number) {
-      // Soft phase-offset idle breathing & slight sway
+      // Comic idle: soft breathing + occasional curious mini-hop & quick glance left/right
       const breath = Math.sin(elapsed * 2.1 + phaseOffset);
       const sway = Math.sin(elapsed * 1.15 + phaseOffset * 0.7);
-      bodyPivot.position.y = Math.max(0, breath * 0.01);
-      headPivot.rotation.z = sway * 0.045;
-      headPivot.rotation.x = breath * 0.025;
+      const idleCycle = (elapsed + phaseOffset * 1.4) % 7.5;
+      const curiousHop =
+        idleCycle < 0.34 ? Math.sin((idleCycle / 0.34) * Math.PI) * 0.05 : 0;
+      const quickGlance =
+        idleCycle > 3.2 && idleCycle < 4.5
+          ? Math.sin(((idleCycle - 3.2) / 1.3) * Math.PI) * 0.28 * (phaseOffset % 2 > 1 ? 1 : -1)
+          : 0;
+
+      bodyPivot.position.y = Math.max(0, breath * 0.01) + curiousHop;
+      headPivot.rotation.z = sway * 0.055;
+      headPivot.rotation.x = breath * 0.03;
+      headPivot.rotation.y = quickGlance;
 
       // Elastic pop-in
       if (popProgress < 1) {
@@ -770,14 +819,41 @@ export function createMonigote(
         bodyPivot.scale.setScalar(1);
       }
 
-      // Click / correct-answer hop
+      // Click hop
       if (hopProgress < 1) {
         hopProgress = Math.min(1, hopProgress + dt * 2.4);
         const arc = Math.sin(hopProgress * Math.PI);
         bodyPivot.position.y += arc * 0.16;
-        bodyPivot.rotation.y = Math.sin(hopProgress * Math.PI * 2) * 0.18;
-      } else {
+        bodyPivot.rotation.y = Math.sin(hopProgress * Math.PI * 2) * 0.22;
+      } else if (spinProgress >= 1) {
         bodyPivot.rotation.y *= 0.85;
+      }
+
+      // Celebratory 360° mid-air spin + happy arm wave on correct answer!
+      if (spinProgress < 1) {
+        spinProgress = Math.min(1, spinProgress + dt * 1.55);
+        const arc = Math.sin(spinProgress * Math.PI);
+        bodyPivot.position.y += arc * 0.28;
+        bodyPivot.rotation.y = spinProgress * Math.PI * 2;
+        leftArmPivot.rotation.z = -arc * 1.1;
+        rightArmPivot.rotation.z = arc * 1.1;
+      } else {
+        leftArmPivot.rotation.z *= 0.85;
+        rightArmPivot.rotation.z *= 0.85;
+      }
+
+      // Confused comic wobble + floating yellow '?' on wrong answer!
+      if (confusedProgress < 1) {
+        confusedProgress = Math.min(1, confusedProgress + dt * 0.85);
+        const decay = 1 - confusedProgress;
+        headPivot.rotation.z = 0.26 * decay + Math.sin(confusedProgress * Math.PI * 6) * 0.14 * decay;
+        headPivot.rotation.y = Math.sin(confusedProgress * Math.PI * 5) * 0.24 * decay;
+        questionMark.visible = true;
+        questionMark.position.y =
+          1.02 * heightMul + Math.sin(confusedProgress * Math.PI) * 0.15;
+        questionMark.rotation.y = elapsed * 3.8;
+      } else {
+        questionMark.visible = false;
       }
     },
   };
@@ -826,14 +902,56 @@ export function createProfesorEduardoSoto(
     'Eduardo Soto',
     palette,
     anisotropy,
-    0.58,
+    0.56,
     0.2,
     'Profesor'
   );
-  nameplate.position.set(0.24, 0.085, 0.44);
+  nameplate.position.set(0.28, 0.085, 0.42);
   nameplate.rotation.y = -0.12;
   nameplate.rotation.x = -0.14;
   deskCorner.add(nameplate);
+
+  // Wooden coaster + Interactive Terracotta Coffee Mug visibly positioned on Profesor Soto's desk!
+  const mugBasePos = new THREE.Vector3(-0.18, 0.095, 0.24);
+  const coaster = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.105, 0.11, 0.018, 14),
+    palette.woodWalnut
+  );
+  coaster.position.set(mugBasePos.x, 0.088, mugBasePos.z);
+  deskCorner.add(coaster);
+
+  const mugPivot = new THREE.Group();
+  mugPivot.position.copy(mugBasePos);
+  const mugCup = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.078, 0.068, 0.165, 14),
+    palette.ceramicTerracotta
+  );
+  mugCup.position.y = 0.082;
+  mugPivot.add(mugCup);
+  const mugCoffee = new THREE.Mesh(
+    new THREE.CircleGeometry(0.066, 12),
+    makeMat(0x3b2214, 0.2)
+  );
+  mugCoffee.rotation.x = -Math.PI / 2;
+  mugCoffee.position.y = 0.16;
+  mugPivot.add(mugCoffee);
+  const mugHandle = new THREE.Mesh(
+    new THREE.TorusGeometry(0.048, 0.014, 8, 12, Math.PI),
+    palette.ceramicTerracotta
+  );
+  mugHandle.position.set(-0.074, 0.086, 0);
+  mugHandle.rotation.z = Math.PI / 2;
+  mugPivot.add(mugHandle);
+
+  const mugHitMesh = new THREE.Mesh(
+    new THREE.BoxGeometry(0.32, 0.34, 0.32),
+    new THREE.MeshBasicMaterial({ visible: false })
+  );
+  mugHitMesh.position.set(0, 0.12, 0);
+  mugHitMesh.userData.easterEggId = 'easter_mug';
+  mugPivot.add(mugHitMesh);
+  deskCorner.add(mugPivot);
+
   group.add(deskCorner);
 
   // Animated upper body pivot seated behind desk
@@ -1074,6 +1192,15 @@ export function createProfesorEduardoSoto(
     headPivot.add(fringe);
   }
 
+  // Invisible generous click hitbox on Profesor Soto's head/forehead for Boop Easter Egg!
+  const headHitMesh = new THREE.Mesh(
+    new THREE.SphereGeometry(0.32, 10, 8),
+    new THREE.MeshBasicMaterial({ visible: false })
+  );
+  headHitMesh.position.set(0, 0.3, 0.04);
+  headHitMesh.userData.easterEggId = 'easter_prof_boop';
+  headPivot.add(headHitMesh);
+
   configureShadows(group);
 
   let mood: ProfesorMood = 'idle';
@@ -1081,9 +1208,19 @@ export function createProfesorEduardoSoto(
   let blinkTimer = 2.6;
   let blinkDuration = 0;
 
+  // Boop elastic spring animation timer
+  let boopTimer = 0;
+  const boopDuration = 1.15;
+
+  // Falling mug animation state: 'rest' -> 'falling' -> 'hidden' -> 'pop_in'
+  let mugState: 'rest' | 'falling' | 'hidden' | 'pop_in' = 'rest';
+  let mugTimer = 0;
+
   return {
     group,
     speechAnchorLocal: new THREE.Vector3(0.48, 0.86, 0.12),
+    headHitMesh,
+    mugHitMesh,
     setMood(nextMood: ProfesorMood) {
       if (mood !== nextMood) {
         mood = nextMood;
@@ -1092,6 +1229,14 @@ export function createProfesorEduardoSoto(
     },
     getMood() {
       return mood;
+    },
+    triggerBoop() {
+      boopTimer = boopDuration;
+    },
+    triggerMugFall() {
+      if (mugState !== 'rest') return;
+      mugState = 'falling';
+      mugTimer = 0;
     },
     update(dt: number, elapsed: number) {
       moodTimer += dt;
@@ -1104,7 +1249,7 @@ export function createProfesorEduardoSoto(
       blinkTimer -= dt;
       if (blinkTimer <= 0) {
         blinkDuration = 0.14;
-        blinkTimer = 3.0 + ((Math.sin(elapsed * 7.3) + 1) * 0.75);
+        blinkTimer = 3.0 + (Math.sin(elapsed * 7.3) + 1) * 0.75;
       }
       if (blinkDuration > 0) {
         blinkDuration = Math.max(0, blinkDuration - dt);
@@ -1117,26 +1262,34 @@ export function createProfesorEduardoSoto(
       }
 
       if (mood === 'speaking') {
-        // Rhythmic warm head motion + mouth movement + friendly presenting right arm
         headPivot.rotation.x = Math.sin(elapsed * 5.2) * 0.06;
         headPivot.rotation.y = 0.16 + Math.sin(elapsed * 2.4) * 0.07;
         headPivot.rotation.z = Math.sin(elapsed * 2.8) * 0.04;
         mouthInner.scale.y = 0.4 + Math.abs(Math.sin(elapsed * 11.5)) * 0.9;
-        // Raise & gently wave presenting right arm toward diorama
-        rightArmPivot.rotation.x = THREE.MathUtils.damp(rightArmPivot.rotation.x, -0.35 + Math.sin(elapsed * 3.8) * 0.09, 7, dt);
-        rightArmPivot.rotation.z = THREE.MathUtils.damp(rightArmPivot.rotation.z, 0.24 + Math.sin(elapsed * 3.2) * 0.06, 7, dt);
+        rightArmPivot.rotation.x = THREE.MathUtils.damp(
+          rightArmPivot.rotation.x,
+          -0.35 + Math.sin(elapsed * 3.8) * 0.09,
+          7,
+          dt
+        );
+        rightArmPivot.rotation.z = THREE.MathUtils.damp(
+          rightArmPivot.rotation.z,
+          0.24 + Math.sin(elapsed * 3.2) * 0.06,
+          7,
+          dt
+        );
       } else if (mood === 'correct') {
-        // Joyful double nod + happy little bounce
-        const bounce = Math.abs(Math.sin(moodTimer * 8.5)) * Math.max(0, 1 - moodTimer * 0.75);
+        const bounce =
+          Math.abs(Math.sin(moodTimer * 8.5)) * Math.max(0, 1 - moodTimer * 0.75);
         bodyPivot.position.y += bounce * 0.065;
-        headPivot.rotation.x = Math.sin(moodTimer * 10.5) * 0.16 * Math.max(0, 1 - moodTimer * 0.6);
+        headPivot.rotation.x =
+          Math.sin(moodTimer * 10.5) * 0.16 * Math.max(0, 1 - moodTimer * 0.6);
         headPivot.rotation.y = THREE.MathUtils.damp(headPivot.rotation.y, 0.14, 6, dt);
         headPivot.rotation.z = THREE.MathUtils.damp(headPivot.rotation.z, 0.05, 6, dt);
         mouthInner.scale.y = 0.95;
         rightArmPivot.rotation.x = THREE.MathUtils.damp(rightArmPivot.rotation.x, -0.45, 7, dt);
         rightArmPivot.rotation.z = THREE.MathUtils.damp(rightArmPivot.rotation.z, 0.32, 7, dt);
       } else if (mood === 'incorrect') {
-        // Gentle encouraging side-to-side head tilt
         const decay = Math.max(0, 1 - moodTimer * 0.65);
         headPivot.rotation.y = Math.sin(moodTimer * 9.0) * 0.18 * decay;
         headPivot.rotation.z = Math.sin(moodTimer * 4.5) * 0.09 * decay;
@@ -1145,13 +1298,75 @@ export function createProfesorEduardoSoto(
         rightArmPivot.rotation.x = THREE.MathUtils.damp(rightArmPivot.rotation.x, -0.1, 6, dt);
         rightArmPivot.rotation.z = THREE.MathUtils.damp(rightArmPivot.rotation.z, 0.08, 6, dt);
       } else {
-        // Calm warm idle
-        headPivot.rotation.x = THREE.MathUtils.damp(headPivot.rotation.x, Math.sin(elapsed * 1.4) * 0.025, 5, dt);
-        headPivot.rotation.y = THREE.MathUtils.damp(headPivot.rotation.y, 0.14 + Math.sin(elapsed * 0.8) * 0.04, 5, dt);
-        headPivot.rotation.z = THREE.MathUtils.damp(headPivot.rotation.z, Math.sin(elapsed * 1.1) * 0.025, 5, dt);
+        headPivot.rotation.x = THREE.MathUtils.damp(
+          headPivot.rotation.x,
+          Math.sin(elapsed * 1.4) * 0.025,
+          5,
+          dt
+        );
+        headPivot.rotation.y = THREE.MathUtils.damp(
+          headPivot.rotation.y,
+          0.14 + Math.sin(elapsed * 0.8) * 0.04,
+          5,
+          dt
+        );
+        headPivot.rotation.z = THREE.MathUtils.damp(
+          headPivot.rotation.z,
+          Math.sin(elapsed * 1.1) * 0.025,
+          5,
+          dt
+        );
         mouthInner.scale.y = THREE.MathUtils.damp(mouthInner.scale.y, 0.45, 8, dt);
         rightArmPivot.rotation.x = THREE.MathUtils.damp(rightArmPivot.rotation.x, -0.16, 5, dt);
         rightArmPivot.rotation.z = THREE.MathUtils.damp(rightArmPivot.rotation.z, 0.12, 5, dt);
+      }
+
+      // Overlay elastic forehead BOOP reaction (snaps head playfully back & wobbles!)
+      if (boopTimer > 0) {
+        boopTimer = Math.max(0, boopTimer - dt);
+        const p = 1 - boopTimer / boopDuration;
+        const spring = Math.exp(-4.2 * p) * Math.sin(p * Math.PI * 5.2);
+        const initialSnap = Math.exp(-6.5 * p) * -0.42;
+        headPivot.rotation.x += initialSnap + spring * 0.32;
+        headPivot.rotation.z += spring * 0.24;
+        mouthInner.scale.y = 1.1;
+      }
+
+      // Update falling & magically reappearing desk coffee mug
+      if (mugState === 'falling') {
+        mugTimer += dt;
+        const t = mugTimer;
+        // Hop slightly left/forward, tip over, and drop off desk edge!
+        mugPivot.position.set(
+          mugBasePos.x - t * 0.55,
+          mugBasePos.y + t * 0.58 - 2.65 * t * t,
+          mugBasePos.z + t * 0.22
+        );
+        mugPivot.rotation.z = t * 4.8;
+        mugPivot.rotation.x = t * 2.1;
+        if (mugTimer >= 0.72) {
+          mugState = 'hidden';
+          mugTimer = 0;
+          mugPivot.visible = false;
+        }
+      } else if (mugState === 'hidden') {
+        mugTimer += dt;
+        if (mugTimer >= 1.8) {
+          mugState = 'pop_in';
+          mugTimer = 0;
+          mugPivot.visible = true;
+          mugPivot.position.copy(mugBasePos);
+          mugPivot.rotation.set(0, 0, 0);
+          mugPivot.scale.setScalar(0.01);
+        }
+      } else if (mugState === 'pop_in') {
+        mugTimer += dt;
+        const u = Math.min(1, mugTimer / 0.38);
+        mugPivot.scale.setScalar(Math.max(0.01, easeOutBack(u)));
+        if (u >= 1) {
+          mugPivot.scale.setScalar(1);
+          mugState = 'rest';
+        }
       }
     },
   };
@@ -1316,7 +1531,10 @@ export function createWoodenFamilyTree(
       monigotes.forEach((m) => m.popIn());
     },
     triggerCelebrate() {
-      monigotes.forEach((m) => m.hop());
+      monigotes.forEach((m) => m.celebrateSpin());
+    },
+    triggerConfused() {
+      monigotes.forEach((m) => m.confusedWobble());
     },
     update(dt: number, elapsed: number) {
       for (const m of monigotes) {
